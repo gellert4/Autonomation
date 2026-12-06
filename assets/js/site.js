@@ -1,8 +1,6 @@
 /* VEYRO – vanilla JS, nincs függőség. Minden rész önállóan hibatűrő. */
 (() => {
   'use strict';
-  const root = document.documentElement;
-  root.classList.add('js');
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const safe = (name, fn) => { try { fn(); } catch (err) { console.warn(`VEYRO: ${name} kihagyva`, err); } };
@@ -34,7 +32,6 @@
       requestAnimationFrame(() => { header?.classList.toggle('is-scrolled', window.scrollY > 8); ticking = false; });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
   });
 
   /* Görgetésre haladó folyamat (rögzített vizuál + lépések) */
@@ -63,25 +60,27 @@
       });
     };
 
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      // Az aktív lépés az utolsó, amelyiknek a teteje már átlépte a vonalat.
-      // Mobilon a rögzített vizuál alatti szabad sáv közepe, asztalon a nézet közepe.
-      const sticky = stage.parentElement.getBoundingClientRect();
-      const line = window.innerWidth >= 960 ? window.innerHeight * 0.55
-        : sticky.bottom + (window.innerHeight - sticky.bottom) * 0.45;
-      let step = 0;
-      for (const el of steps) {
-        if (el.getBoundingClientRect().top < line) step = Number(el.dataset.step);
-      }
-      render(Math.max(step, 0));
+    // A lépésváltást egy vízszintes „vonal” jelzi a nézetben: ami épp átlépi, az az aktív lépés.
+    // Az IntersectionObserver aszinkron, így görgetés közben nincs kényszerített layout.
+    let observer = null;
+    const build = () => {
+      observer?.disconnect();
+      const vh = window.innerHeight;
+      const line = Math.round(vh * (window.innerWidth >= 960 ? 0.55 : 0.75));
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const n = Number(entry.target.dataset.step);
+          if (entry.isIntersecting) render(n);
+          else if (n === 1 && entry.boundingClientRect.top > line) render(0);
+        }
+      }, { rootMargin: `-${line}px 0px -${Math.max(0, vh - line - 1)}px 0px`, threshold: 0 });
+      steps.forEach(el => observer.observe(el));
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 200); }, { passive: true });
     render(0);
-    update();
+    if ('IntersectionObserver' in window) build();
+    else render(5);
   });
 
   /* Időkalkulátor */
