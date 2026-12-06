@@ -83,6 +83,31 @@
     else render(5);
   });
 
+  /* Horgonyok: a content-visibility miatt a még nem kirajzolt szekciók becsült magasságúak,
+     ezért a görgetés végén egyszer pontosítjuk a célpozíciót. */
+  safe('anchors', () => {
+    const settle = target => {
+      let tries = 0;
+      const fix = () => {
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const delta = target.getBoundingClientRect().top - offset;
+        if (Math.abs(delta) > 4 && tries++ < 3) {
+          window.scrollBy({ top: delta, behavior: 'instant' });
+          requestAnimationFrame(fix);
+        }
+      };
+      const onEnd = () => { window.removeEventListener('scrollend', onEnd); fix(); };
+      if ('onscrollend' in window) window.addEventListener('scrollend', onEnd);
+      else setTimeout(fix, 900);
+    };
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || link.getAttribute('href').length < 2) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (target) settle(target);
+    });
+  });
+
   /* Időkalkulátor */
   safe('calc', () => {
     const hours = $('#calc-hours');
