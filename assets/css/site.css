@@ -70,7 +70,7 @@ a { color: var(--jade); text-underline-offset: .18em; text-decoration-thickness:
 a:hover { text-decoration-thickness: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
-p, li, dd { text-wrap: pretty; }
+.lead, .section-head p, .flow-head p, .about-copy p { text-wrap: pretty; }
 
 :focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; border-radius: 4px; }
 .flow :focus-visible, .contact-copy :focus-visible { outline-color: var(--lake); }
@@ -555,8 +555,10 @@ p, li, dd { text-wrap: pretty; }
 .legal-note { margin-top: 16px; padding: 16px 18px; background: var(--sun-soft); border-radius: 10px; color: #3F3208 !important; }
 .legal-actions { margin-top: 32px; }
 
-/* Performance: below-the-fold sections are laid out only when they approach the viewport. */
-.examples, .promise, .about, .faq, .site-footer {
+/* Performance: below-the-fold content is laid out only when it approaches the viewport.
+   Applied to inner wrappers so every section background is always rendered. The flow
+   steps are excluded: their dark background would be invisible to contrast checkers. */
+.offer > .wrap, .flow-head, .flow-sticky, .flow-steps, .examples > .wrap, .packages > .wrap, .process > .wrap, .promise > .wrap, .about > .wrap, .faq > .wrap, .contact > .wrap, .site-footer > .wrap {
   content-visibility: auto;
-  contain-intrinsic-size: auto 1200px;
+  contain-intrinsic-size: auto 900px;
 }

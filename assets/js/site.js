@@ -63,21 +63,21 @@
     // A lépésváltást egy vízszintes „vonal” jelzi a nézetben: ami épp átlépi, az az aktív lépés.
     // Az IntersectionObserver aszinkron, így görgetés közben nincs kényszerített layout.
     let observer = null;
+    const desktop = window.matchMedia('(min-width: 960px)');
     const build = () => {
       observer?.disconnect();
-      const vh = window.innerHeight;
-      const line = Math.round(vh * (window.innerWidth >= 960 ? 0.55 : 0.75));
+      // Százalékos rootMargin: nem kell méretet olvasni, így betöltéskor sincs kényszerített layout.
+      const pct = desktop.matches ? 55 : 75;
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           const n = Number(entry.target.dataset.step);
           if (entry.isIntersecting) render(n);
-          else if (n === 1 && entry.boundingClientRect.top > line) render(0);
+          else if (n === 1 && entry.rootBounds && entry.boundingClientRect.top > entry.rootBounds.top) render(0);
         }
-      }, { rootMargin: `-${line}px 0px -${Math.max(0, vh - line - 1)}px 0px`, threshold: 0 });
+      }, { rootMargin: `-${pct}% 0px -${99 - pct}% 0px`, threshold: 0 });
       steps.forEach(el => observer.observe(el));
     };
-    let resizeTimer = 0;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 200); }, { passive: true });
+    desktop.addEventListener('change', build);
     render(0);
     if ('IntersectionObserver' in window) build();
     else render(5);
