@@ -70,6 +70,7 @@ a { color: var(--jade); text-underline-offset: .18em; text-decoration-thickness:
 a:hover { text-decoration-thickness: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
 
 :focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; border-radius: 4px; }
 .flow :focus-visible, .contact-copy :focus-visible { outline-color: var(--lake); }
@@ -284,7 +285,7 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .mf-field { display: grid; gap: .25em; margin-bottom: .7em; }
 .mf-field small { color: var(--stone); font-size: .85em; }
 .mf-value { display: block; padding: .5em .7em; border: 1px solid #CFD4CD; border-radius: .45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mf-send { position: relative; display: grid; place-items: center; height: 2.6em; margin-top: .3em; border-radius: 999px; background: var(--jade); color: var(--paper); font-weight: 650; }
+.mf-send { position: relative; display: grid; place-items: center; height: 2.6em; padding: 0 1em; margin-top: .3em; border-radius: 999px; background: var(--jade); color: var(--paper); font-weight: 650; }
 .mf-send span { grid-area: 1 / 1; transition: opacity .3s; }
 .mf-send span:first-child { opacity: 0; } /* JS nélkül az „Elküldve” végállapot látszik */
 
@@ -385,7 +386,7 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .plan-for { margin-top: 6px; color: var(--stone); }
 .plan-price { font-size: 1rem; color: var(--stone); }
 .plan-price strong { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.375rem); color: var(--basalt); font-weight: 780; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.plan-rows { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.plan-rows { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); }
 .plan-rows > div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
 .plan-rows dt { font-size: .875rem; font-weight: 650; color: var(--stone); }
 .plan-rows ul { display: grid; gap: 8px; }
@@ -413,7 +414,10 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .process-list h3 { font-size: var(--step-1); }
 .process-time { margin: 4px 0 8px; font-weight: 650; color: var(--stone); font-size: .9375rem; }
 .process-list p:last-child { color: var(--basalt-2); max-width: 58ch; }
-@media (min-width: 960px) { .process-grid { grid-template-columns: 5fr 7fr; gap: 64px; } }
+@media (min-width: 960px) {
+  .process-grid { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .process-grid > div:first-child, .faq-grid > div:first-child { position: sticky; top: calc(var(--header-h) + 40px); }
+}
 
 /* Promise */
 .promise { background: var(--paper); }
@@ -432,11 +436,11 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .about-map svg { width: 100%; height: auto; }
 .about-map .lake { fill: var(--lake); stroke: var(--jade); stroke-width: 1.5; }
 .about-map .town circle { fill: var(--basalt); }
-.about-map .town text, .about-map .lake-name { font-family: var(--font); font-size: 17px; font-weight: 600; fill: var(--basalt); }
-.about-map .lake-name { fill: var(--jade-dark); font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+.about-map .town text, .about-map .lake-name { font-family: var(--font); font-size: 24px; font-weight: 600; fill: var(--basalt); }
+.about-map .lake-name { fill: var(--jade-dark); font-size: 30px; font-weight: 700; letter-spacing: .04em; }
 .about-map .town-home circle { fill: var(--jade); }
 .about-map .town-home .ring { fill: none; stroke: var(--jade); stroke-width: 2; opacity: .5; }
-.about-map .town-home text { font-weight: 750; font-size: 19px; }
+.about-map .town-home text { font-weight: 750; font-size: 28px; }
 .about-map figcaption { margin-top: 12px; color: var(--stone); font-size: .9375rem; }
 .refs { padding: 24px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-panel); }
 .refs h3 { font-size: var(--step-1); margin-bottom: 8px; }
@@ -468,7 +472,7 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .faq-list details[open] summary::after { transform: rotate(45deg); }
 .faq-list summary:hover { color: var(--jade); }
 .faq-list details p { padding: 0 0 22px; color: var(--basalt-2); max-width: 64ch; }
-@media (min-width: 960px) { .faq-grid { grid-template-columns: 4fr 8fr; gap: 64px; } }
+@media (min-width: 960px) { .faq-grid { grid-template-columns: 4fr 8fr; gap: 64px; align-items: start; } }
 
 /* Contact & form */
 .contact { background: var(--basalt); color: var(--on-dark); }
@@ -548,7 +552,7 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .legal-page p, .legal-page li { color: var(--basalt-2); max-width: 68ch; }
 .legal-page p + p { margin-top: 12px; }
 .legal-page ul { display: grid; gap: 8px; margin-top: 8px; padding-left: 22px; list-style: disc; }
-.legal-note { margin-top: 16px; padding: 16px 18px; border-left: 3px solid var(--sun); background: var(--paper); border-radius: 0 10px 10px 0; }
+.legal-note { margin-top: 16px; padding: 16px 18px; background: var(--sun-soft); border-radius: 10px; color: #3F3208 !important; }
 .legal-actions { margin-top: 32px; }
 
 /* Performance: below-the-fold sections are laid out only when they approach the viewport. */
