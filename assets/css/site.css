@@ -121,8 +121,18 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .nav a:hover { background: var(--limestone-2); }
 .menu-toggle { display: none; }
 
+/* Language switch: two short links, the current one marked */
+.lang-switch { display: flex; align-items: center; font-size: .875rem; font-weight: 650; letter-spacing: .04em; }
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 44px; padding: 0 6px; color: var(--stone); text-decoration: none; border-radius: 8px; }
+.lang-switch a:hover { color: var(--basalt); background: var(--limestone-2); }
+.lang-switch a[aria-current] { color: var(--basalt); text-decoration: underline; text-decoration-color: var(--jade); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.lang-switch abbr { text-decoration: none; }
+.page-legal .lang-switch { margin-left: auto; }
+.page-legal .header-back { margin-left: 0; }
+
 @media (max-width: 959px) {
-  .header-cta { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
+  .header-inner { gap: 10px; }
   .menu-toggle {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
     border: 1.5px solid var(--basalt); border-radius: 999px; background: transparent; cursor: pointer; font-weight: 600; font-size: .9375rem;
@@ -141,6 +151,8 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
   .header-cta { padding: 0 14px; font-size: .875rem; }
   .menu-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .menu-toggle { padding: 0 11px; }
+  .header-inner { gap: 6px; }
+  .lang-switch a[aria-current] { display: none; }
 }
 
 /* Hero */
@@ -200,6 +212,7 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .flow-head { display: grid; gap: 16px; margin-bottom: 40px; }
 .flow-head p { color: var(--on-dark-muted); max-width: 58ch; }
 .flow-body { position: relative; display: grid; }
+.flow-body > * { min-width: 0; } /* a content-visibility becsült szélessége ne nyújtsa meg a rácsot mobilon */
 
 .flow-sticky {
   position: sticky; top: var(--header-h); z-index: 2;
@@ -386,6 +399,8 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .plan-for { margin-top: 6px; color: var(--stone); }
 .plan-price { font-size: 1rem; color: var(--stone); }
 .plan-price strong { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.375rem); color: var(--basalt); font-weight: 780; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+:lang(en) .plan-price strong { font-variant-numeric: proportional-nums; }
+.plan-eur { display: block; margin-top: 2px; font-size: .9375rem; }
 .plan-rows { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); }
 .plan-rows > div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
 .plan-rows dt { font-size: .875rem; font-weight: 650; color: var(--stone); }
@@ -558,7 +573,7 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 /* Performance: below-the-fold content is laid out only when it approaches the viewport.
    Applied to inner wrappers so every section background is always rendered. The flow
    steps are excluded: their dark background would be invisible to contrast checkers. */
-.offer > .wrap, .flow-head, .flow-sticky, .flow-steps, .examples > .wrap, .packages > .wrap, .process > .wrap, .promise > .wrap, .about > .wrap, .faq > .wrap, .contact > .wrap, .site-footer > .wrap {
+.offer > .wrap, .flow-head, .flow-sticky, .examples > .wrap, .packages > .wrap, .process > .wrap, .promise > .wrap, .about > .wrap, .faq > .wrap, .contact > .wrap, .site-footer > .wrap {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }

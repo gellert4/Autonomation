@@ -4,6 +4,32 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const safe = (name, fn) => { try { fn(); } catch (err) { console.warn(`VEYRO: ${name} kihagyva`, err); } };
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const T = EN ? {
+    menu: 'Menu', close: 'Close',
+    hours: h => `${h} ${h === 1 ? 'hour' : 'hours'}`,
+    name: 'Please enter your name or business name.',
+    emailMissing: 'Please enter your email address so I can reply.',
+    emailBad: 'That doesn’t look like an email address. Example: name@company.com',
+    service: 'Please choose what you need help with.',
+    problemMissing: 'Write a few sentences about your goal or the problem.',
+    tooShort: n => `Please write at least ${n} characters so I can give a useful answer.`,
+    consent: 'Please accept the privacy notice to send the form.',
+    oneError: 'One field still needs fixing.',
+    manyErrors: n => `${n} fields still need fixing.`
+  } : {
+    menu: 'Menü', close: 'Bezárás',
+    hours: h => `${h} óra`,
+    name: 'Add meg a neved vagy a cégneved.',
+    emailMissing: 'Add meg az e-mail-címed, erre válaszolok.',
+    emailBad: 'Ez nem tűnik e-mail-címnek. Példa: nev@ceged.hu',
+    service: 'Válaszd ki, miben segíthetek.',
+    problemMissing: 'Írj pár mondatot arról, mi a cél vagy a gond.',
+    tooShort: n => `Írj legalább ${n} karaktert, hogy érdemben tudjak válaszolni.`,
+    consent: 'A küldéshez fogadd el az adatkezelési tájékoztatót.',
+    oneError: 'Egy mezőt még javítani kell.',
+    manyErrors: n => `${n} mezőt még javítani kell.`
+  };
 
   /* Év a láblécben */
   safe('year', () => { const y = $('#year'); if (y) y.textContent = String(new Date().getFullYear()); });
@@ -18,7 +44,7 @@
       if (!nav || !toggle) return;
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      if (label) label.textContent = open ? 'Bezárás' : 'Menü';
+      if (label) label.textContent = open ? T.close : T.menu;
     };
     toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
     nav?.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
@@ -113,15 +139,20 @@
     const hours = $('#calc-hours');
     const rate = $('#calc-rate');
     if (!hours || !rate) return;
-    const fmt = new Intl.NumberFormat('hu-HU');
+    const fmt = new Intl.NumberFormat(EN ? 'en-GB' : 'hu-HU');
+    // Angolul forint marad, mellette kerekített EUR-becslés (ugyanaz az árfolyam, mint a szövegben)
+    const HUF_PER_EUR = 390;
+    const money = (huf, eurStep) => EN
+      ? `HUF ${fmt.format(huf)} (≈ €${fmt.format(Math.round(huf / HUF_PER_EUR / eurStep) * eurStep)})`
+      : `${fmt.format(huf)} Ft`;
     const run = () => {
       const h = Number(hours.value);
       const r = Number(rate.value);
       const monthlyHours = Math.round(h * 0.5 * 4.33);
-      $('#calc-hours-out').textContent = `${h} óra`;
-      $('#calc-rate-out').textContent = `${fmt.format(r)} Ft`;
-      $('#calc-time').textContent = `${monthlyHours} óra`;
-      $('#calc-value').textContent = `${fmt.format(Math.round(monthlyHours * r / 1000) * 1000)} Ft`;
+      $('#calc-hours-out').textContent = T.hours(h);
+      $('#calc-rate-out').textContent = money(r, 1);
+      $('#calc-time').textContent = T.hours(monthlyHours);
+      $('#calc-value').textContent = money(Math.round(monthlyHours * r / 1000) * 1000, 10);
     };
     hours.addEventListener('input', run);
     rate.addEventListener('input', run);
@@ -158,13 +189,13 @@
     const counter = $('#f-problem-count');
 
     const messages = {
-      name: el => el.validity.valueMissing ? 'Add meg a neved vagy a cégneved.' : '',
-      email: el => el.validity.valueMissing ? 'Add meg az e-mail-címed, erre válaszolok.'
-        : (el.validity.typeMismatch ? 'Ez nem tűnik e-mail-címnek. Példa: nev@ceged.hu' : ''),
-      service: el => el.validity.valueMissing ? 'Válaszd ki, miben segíthetek.' : '',
-      problem: el => el.validity.valueMissing ? 'Írj pár mondatot arról, mi a cél vagy a gond.'
-        : (el.validity.tooShort ? `Írj legalább ${el.minLength} karaktert, hogy érdemben tudjak válaszolni.` : ''),
-      privacy_consent: el => el.validity.valueMissing ? 'A küldéshez fogadd el az adatkezelési tájékoztatót.' : ''
+      name: el => el.validity.valueMissing ? T.name : '',
+      email: el => el.validity.valueMissing ? T.emailMissing
+        : (el.validity.typeMismatch ? T.emailBad : ''),
+      service: el => el.validity.valueMissing ? T.service : '',
+      problem: el => el.validity.valueMissing ? T.problemMissing
+        : (el.validity.tooShort ? T.tooShort(el.minLength) : ''),
+      privacy_consent: el => el.validity.valueMissing ? T.consent : ''
     };
     const fields = Object.keys(messages).map(name => form.elements.namedItem(name)).filter(Boolean);
 
@@ -174,7 +205,7 @@
       // tooShort csak felhasználói bevitelnél jelez, ezért kézzel is ellenőrizzük
       let msg = messages[el.name](el);
       if (!msg && el.minLength > 0 && el.value.trim().length > 0 && el.value.trim().length < el.minLength) {
-        msg = `Írj legalább ${el.minLength} karaktert, hogy érdemben tudjak válaszolni.`;
+        msg = T.tooShort(el.minLength);
       }
       field?.classList.toggle('has-error', Boolean(msg));
       field?.classList.toggle('is-valid', !msg && showOk && el.type !== 'checkbox' && el.value !== '');
@@ -198,7 +229,7 @@
       const invalid = fields.filter(el => !check(el, true));
       if (invalid.length) {
         e.preventDefault();
-        if (status) status.textContent = invalid.length === 1 ? 'Egy mezőt még javítani kell.' : `${invalid.length} mezőt még javítani kell.`;
+        if (status) status.textContent = invalid.length === 1 ? T.oneError : T.manyErrors(invalid.length);
         invalid[0].focus();
         return;
       }

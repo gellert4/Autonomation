@@ -50,7 +50,7 @@ A régi, sötét-neonzöld „AI SaaS” oldal helyett világos, nyugodt, a Bala
 - Sitemap `lastmod`-dal és a `security.html` oldallal. A jogi oldalak indexelhetők lettek, a `thanks.html` és a `404.html` maradt `noindex`.
 - Webmanifest frissítve (név, szín, ikon), CSP kiegészítve (`font-src`). A meta-tagben hatástalan `frame-ancestors` kikerült, mert konzolhibát okozott (a `vercel.json` fejlécben megmaradt).
 - **Törölt halott fájlok:** `styles.css`, `veyro.css`, `premium.css`, `production.css`, `stability.css`, `motion-enhancements.css`, `script.js`, `site.js` (a gyökérben), `veyro-behavior.js`, `legal.css`, `logo.svg`. A CI-ellenőrzés (`validate.yml`) követi az új útvonalakat.
-- **Döntések:** az angol nyelvváltó és a világos/sötét témaváltó megszűnt. Mindkettő félkész volt, a közönség magyar, és egy ember nem tud két nyelvet és két témát igényesen karbantartani.
+- **Döntések:** a világos/sötét témaváltó megszűnt. A régi, félkész angol nyelvváltó is kikerült; helyette 2026. december 7-én teljes, statikus angol változat készült (lásd lent).
 
 ## Lighthouse (mobil, helyi szerver)
 
@@ -89,14 +89,14 @@ A HTML-ben `<!-- TODO -->` megjegyzések jelölik őket.
 7. Válasz az űrlapra általában 1–2 munkanapon belül, az írásos ajánlat „néhány napon belül”.
 8. Személyes találkozó Veszprémben, Balatonalmádiban és Balatonfüreden.
 9. A csomagok tartalma. A Start „egy oldal vagy legfeljebb 5 aloldal”, ezt én pontosítottam. A Growthba bekerült a „Megkeresések egy rendezett táblázatban” sor. Az átfutás a Startnál 1–2 hét, a Growthnál 2–3 hét.
-10. Fix havi gondozási díj: ha lesz, a „Mi jön még az árhoz?” blokkba kerüljön.
+10. Karbantartási díj: az oldalon „ajánlat alapján” szerepel, `<!-- TODO: karbantartási díj -->` jelöléssel (HU és EN, csomagok alatti blokk és GYIK). Javaslat lent.
 11. A Google Search Console-ba be kell küldeni a sitemapet, és be kell állítani a Google Cégprofilt (Alsóörs).
 
 ## Árazási és csomagjavaslatok (a piackutatás alapján, az oldalon NEM változtattam)
 - **A helyzet:** a regionális bemutatkozó oldalak 180–280 ezer Ft-ba kerülnek (Nebaweb, HHX, Growthbox, Apex, Reelweb), a bővebbek SEO-val 300–470 ezer Ft-ba. A Start (149 000 Ft) ez alatt van, ami jó belépő ár.
 - **Growth:** 249 000 Ft-ért a piacon általában automatizálás nélküli bemutatkozó oldalt adnak. Javaslat: emeld **290 000–350 000 Ft-tól**-ra, vagy maradjon 249 000 Ft, de egyértelműen „1 automatizált folyamat” korláttal.
 - **Belépő automatizálási termék:** fix áras „Folyamat-átvilágítás” 29 000–49 000 Ft-ért, ami megrendeléskor beszámít. A Nyugat AI (49 000 Ft) és az AutIQ (250 000 Ft, beszámítva) modellje szerint a piac elfogadja.
-- **Opcionális havi gondozás:** 9 900–14 900 Ft/hó (frissítés, mentés, kisebb módosítás, automatizálás-felügyelet). A piaci sáv 8 000–25 000 Ft/hó.
+- **Havi karbantartási csomag:** javasolt díj **9 900–14 900 Ft/hó** (módosítások, frissítések, biztonsági mentés, felügyelet, automatizálás-felügyelet). A piackutatásban talált karbantartási sáv **8 000–25 000 Ft/hó** (weblapok.net 10 000–12 000 Ft/hó, Nebaweb 8 000 Ft/hó-tól, Molnár Krisztián 25 000 Ft/hó-tól üzemeltetés); a javaslat ennek a közepe. Mivel mostantól minden módosítást ez a csomag fed le, érdemes lehet egy alsó (pl. 9 900 Ft/hó, havi 30 perc módosítás) és egy bővebb (pl. 14 900 Ft/hó, havi 1–2 óra + automatizálás-felügyelet) szintben gondolkodni. Az összeg az oldalon addig „ajánlat alapján”.
 - **Pozicionálás:** „helyi fejlesztő, fix ár, minden a tiéd, nincs hűségidő”. Ez a legerősebb érv a havidíjas, 12 hónapos szerződéssel dolgozó helyi versenytársakkal szemben (39 000–90 000 Ft/hó).
 
 ## A következő 5 javasolt fejlesztés
@@ -112,3 +112,26 @@ cd C:\dev\veyro-site
 npx serve .
 ```
 Utána a böngészőben: http://localhost:3000 (az `npx serve` kiírja a pontos címet). A `404.html` helyben stílus nélkül jelenik meg, mert szándékosan az éles URL-ről tölti az erőforrásait.
+
+## 2026. december 7.: angol változat és karbantartási modell
+
+### Angol változat
+- Az `/en/` mappában: `index`, `thanks`, `privacy`, `terms`, `security`, `404`. Ugyanaz a dizájn, közös `site.css` és `site.js`. A JS a `<html lang>` alapján vált nyelvet (menü, hibaüzenetek, kalkulátor).
+- **Nyelvváltó** minden oldal fejlécében (HU / EN), mindig az oldal párjára visz. Mobilon (420 px alatt) csak a másik nyelv látszik, hogy a fejléc elférjen.
+- **SEO:** `hreflang` (hu, en, x-default → magyar) minden indexelt oldalon és a köszönőoldalakon, `lang="en"`, angol title, meta description és OG (`og:locale` + `og:locale:alternate`), angol JSON-LD. A sitemap mind a 8 indexelt URL-t tartalmazza `xhtml:link` alternatívákkal.
+- **Árak** forintban, mellettük zárójelben kerekített EUR-becslés **390 Ft/EUR** árfolyammal (149 000 Ft ≈ €380, 249 000 Ft ≈ €640). Az árfolyam a `site.js`-ben (`HUF_PER_EUR`) és a kalkulátor lábjegyzetében szerepel. Ha jelentősen elmozdul, ezeket és a szövegben lévő összegeket frissíteni kell.
+- **Űrlap:** ugyanaz az `action`, `method` és ugyanazok a mezőnevek. Eltérés: `_next` → `/en/thanks.html`, `_subject` → „New VEYRO enquiry (English site)”. A `service` értékei angolul is a magyar szövegek (csak a látható felirat angol), hogy az élő automatizálás ugyanazt kapja. Mindkét űrlapban új rejtett mező: `lang` = `hu` / `en`. Más az űrlapon nem változott.
+- Az angol jogi oldalakon jelölés: a magyar változat az irányadó. **Meg kell erősíteni.**
+- Az angol GYIK-ba bekerült egy „Can we work in English?” kérdés, a Rólam részbe „We can talk in English or Hungarian.” **Meg kell erősíteni**, hogy angolul is vállalsz egyeztetést.
+- A GitHub Pages hiányzó oldalra mindig a gyökér `404.html`-t adja; az `en/404.html` a nyelvváltóval érhető el.
+
+### Karbantartás a „saját magad szerkesztheted” helyett
+- Kikerült minden ígéret arról, hogy megmutatod az ügyfélnek, hogyan módosítsa a szövegeket és képeket, vagy hogy mindent átadsz szerkesztésre (folyamat 4. lépése, „Minden a tiéd”, GYIK: tulajdonjog, havidíj, későbbi módosítás).
+- Helyette: a domain és a weboldal az ügyfél tulajdona, nincs hozzád kötve. A módosításokat, frissítéseket, mentést és felügyeletet te végzed egy havi karbantartási csomagban („te szólsz, én megcsinálom”). Díj: „ajánlat alapján” + `<!-- TODO: karbantartási díj -->`.
+- A „Nincs kötelező havidíj” és a „Nincs hűségidő” megmaradt, mert az oldal karbantartás nélkül is működik. Ha a karbantartást kötelezővé teszed, ezeket át kell írni.
+
+### QA (Playwright 390 / 1440 px, Lighthouse mobil)
+- 11 oldal × 2 szélesség: **0 konzolhiba**, nincs vízszintes görgetés, a nyelvváltó minden linkje 200-at ad. A 404-oldalakat az éles URL helyi szerverre irányításával ellenőriztem (stílusosan jelennek meg).
+- Űrlap-szerződés mindkét nyelven ellenőrizve (action, method, mezőnevek, rejtett mezők, `service` értékek), a hibaüzenetek, a csomaggomb-előválasztás, a kalkulátor és a menücímke a megfelelő nyelven.
+- **Talált és javított, korábban is meglévő hiba:** 390 px-en az oldal 920 px széles volt, amíg a görgetett folyamat ki nem rajzolódott (a `content-visibility` becsült 900 px-es szélessége megnyújtotta a rácsot). Javítás: `.flow-body > * { min-width: 0 }`. A `.flow-steps` kikerült a `content-visibility` listából, ahogy a CSS megjegyzése eredetileg is szándékolta.
+- Lighthouse (2–2 futás): HU főoldal **92–97 / 97 / 100 / 100**, EN főoldal **86–96 / 97 / 100 / 100**, jogi oldalak 99–100 / 100 / 100 / 100. A 97-es akadálymentességi pont oka egyetlen tétel: a `.process-time` szöveget az axe a ragadós fejléc jáde gombja „alatt” mérte. Ez helyzetfüggő téves jelzés, a valós szín (kőszürke a mészkő alapon) változatlan. A teljesítményérték a gép terhelésével ingadozik, ahogy a korábbi körökben is.

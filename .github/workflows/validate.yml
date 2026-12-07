@@ -14,7 +14,7 @@ jobs:
       - name: Required files
         run: |
           set -e
-          for f in index.html assets/css/site.css assets/js/site.js assets/fonts/schibsted-grotesk-latin-wght-normal.woff2 assets/og-image.png privacy.html terms.html security.html thanks.html 404.html veyro-mark.svg veyro-favicon.svg robots.txt sitemap.xml site.webmanifest vercel.json .nojekyll .well-known/security.txt; do test -e "$f" || exit 1; done
+          for f in index.html assets/css/site.css assets/js/site.js assets/fonts/schibsted-grotesk-latin-wght-normal.woff2 assets/og-image.png privacy.html terms.html security.html thanks.html 404.html en/index.html en/privacy.html en/terms.html en/security.html en/thanks.html en/404.html veyro-mark.svg veyro-favicon.svg robots.txt sitemap.xml site.webmanifest vercel.json .nojekyll .well-known/security.txt; do test -e "$f" || exit 1; done
       - name: JavaScript syntax
         run: node --check assets/js/site.js
       - name: Parse JSON and XML
@@ -34,3 +34,5 @@ jobs:
           sleep 1
           curl --fail --silent http://127.0.0.1:8080/ | grep -q 'VEYRO'
           curl --fail --silent http://127.0.0.1:8080/privacy.html | grep -q 'VEYRO'
+          curl --fail --silent http://127.0.0.1:8080/en/ | grep -q 'lang="en"'
+          curl --fail --silent http://127.0.0.1:8080/en/privacy.html | grep -q 'VEYRO'

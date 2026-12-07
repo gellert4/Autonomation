@@ -10,8 +10,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <link rel="canonical" href="https://gellert4.github.io/Autonomation/">
+  <link rel="alternate" hreflang="hu" href="https://gellert4.github.io/Autonomation/">
+  <link rel="alternate" hreflang="en" href="https://gellert4.github.io/Autonomation/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gellert4.github.io/Autonomation/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hu_HU">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:site_name" content="VEYRO">
   <meta property="og:title" content="VEYRO | Több megkeresés, kevesebb adminisztráció">
   <meta property="og:description" content="Weboldal és automatizálás Veszprém megyei és balatoni kisvállalkozásoknak. Fix ár, átlátható csomagok, és minden a tiéd marad.">
@@ -25,7 +29,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261206">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261207">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://gellert4.github.io/Autonomation/#veyro","name":"VEYRO","url":"https://gellert4.github.io/Autonomation/","image":"https://gellert4.github.io/Autonomation/assets/og-image.png","logo":"https://gellert4.github.io/Autonomation/veyro-favicon.svg","email":"szalai2003@gmail.com","description":"Weboldal-készítés, webes rendszerek és üzleti automatizálás (n8n, Google Workspace, CRM, AI) Veszprém megyei és balatoni kis- és középvállalkozásoknak.","priceRange":"149 000 Ft-tól","currenciesAccepted":"HUF","address":{"@type":"PostalAddress","addressLocality":"Alsóörs","postalCode":"8226","addressRegion":"Veszprém megye","addressCountry":"HU"},"areaServed":[{"@type":"AdministrativeArea","name":"Veszprém megye"},{"@type":"Place","name":"Balaton-felvidék"},{"@type":"City","name":"Veszprém"},{"@type":"City","name":"Balatonalmádi"},{"@type":"City","name":"Balatonfüred"},{"@type":"Country","name":"Magyarország"}],"founder":{"@type":"Person","name":"Szalai Gellért","jobTitle":"Szoftverfejlesztő, informatikatanár"},"knowsLanguage":"hu","serviceType":["Weboldal-készítés","Webes rendszerek","Üzleti folyamatok automatizálása"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Csomagok","itemListElement":[{"@type":"Offer","name":"Start","description":"Bemutatkozó weboldal kapcsolatfelvételi űrlappal és technikai SEO alapokkal.","priceSpecification":{"@type":"PriceSpecification","minPrice":149000,"priceCurrency":"HUF"}},{"@type":"Offer","name":"Growth","description":"Weboldal ajánlatkérő vagy foglalási rendszerrel és e-mail automatizálással.","priceSpecification":{"@type":"PriceSpecification","minPrice":249000,"priceCurrency":"HUF"}},{"@type":"Offer","name":"Custom","description":"Egyedi üzleti rendszer, AI és workflow automatizálás, CRM- és API-integráció."}]}}</script>
 </head>
 <body>
@@ -45,6 +49,10 @@
           <li><a href="#rolam">Rólam</a></li>
           <li><a href="#gyik">Kérdések</a></li>
         </ul>
+      </nav>
+      <nav class="lang-switch" aria-label="Nyelv / Language">
+        <a href="./" lang="hu" hreflang="hu" aria-current="page"><abbr title="Magyar">HU</abbr></a>
+        <a href="en/" lang="en" hreflang="en"><abbr title="English">EN</abbr></a>
       </nav>
       <a class="button button-small header-cta" href="#contact">Ajánlatot kérek</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
@@ -305,7 +313,7 @@
                 <li>1 hónap támogatás átadás után</li>
               </ul></dd></div>
               <div><dt>Átfutás</dt><dd>1–2 hét a szövegek és képek megérkezése után</dd></div>
-              <div><dt>Havidíj</dt><dd>Nincs. A tárhely és a domain a te neveden fut.</dd></div>
+              <div><dt>Havidíj</dt><dd>Nincs kötelező. A tárhely és a domain a te neveden fut. Módosításokhoz havi karbantartási csomag.</dd></div>
             </dl>
             <a class="button button-ghost" href="#contact" data-plan="Új weboldal">A Start érdekel</a>
           </article>
@@ -326,7 +334,7 @@
                 <li>Google Analytics és Search Console beállítása</li>
               </ul></dd></div>
               <div><dt>Átfutás</dt><dd>2–3 hét</dd></div>
-              <div><dt>Havidíj</dt><dd>Nincs kötelező. Ha egy automatizálás fizetős szolgáltatást használ, annak díját előre megmondom.</dd></div>
+              <div><dt>Havidíj</dt><dd>Nincs kötelező. Módosításokhoz és felügyelethez havi karbantartási csomag. Ha egy automatizálás fizetős szolgáltatást használ, annak díját előre megmondom.</dd></div>
             </dl>
             <a class="button" href="#contact" data-plan="Weboldal + rendszer">A Growth érdekel</a>
           </article>
@@ -345,7 +353,7 @@
                 <li>Folyamatos fejlesztés, ha kell</li>
               </ul></dd></div>
               <div><dt>Átfutás</dt><dd>A felmérés után írásban rögzítjük</dd></div>
-              <div><dt>Havidíj</dt><dd>Csak ha kéred, előre rögzített összegben</dd></div>
+              <div><dt>Havidíj</dt><dd>Havi karbantartási csomag, a rendszerhez igazítva</dd></div>
             </dl>
             <a class="button button-ghost" href="#contact" data-plan="Egyedi fejlesztés">Beszéljük át</a>
           </article>
@@ -356,9 +364,8 @@
           <ul>
             <li><strong>Domain:</strong> .hu domain esetén évente néhány ezer forint, a te neveden.</li>
             <li><strong>Tárhely:</strong> egy egyszerű weboldal sokszor ingyenesen vagy évi pár ezer forintért fut; nagyobb rendszernél előre megmondom a pontos díjat.</li>
-            <li><strong>Később:</strong> módosítás, bővítés és rendszeres gondozás igény szerint, egyeztetett díjért. Nem kötelező.</li>
+            <li><strong>Karbantartás:</strong> a módosításokat, frissítéseket, biztonsági mentést és felügyeletet én végzem egy havi csomagban. Te csak szólsz, és megcsinálom. Díja: <strong>ajánlat alapján</strong><!-- TODO: karbantartási díj --></li>
           </ul>
-          <!-- TODO (Gellért): ha lesz fix havi gondozási díj (a piackutatás 9 900–14 900 Ft/hó sávot javasol), ide kerüljön. -->
         </div>
       </div>
     </section>
@@ -386,9 +393,9 @@
             <p>Menet közben egy linken látod, hol tart. Két módosítási kör benne van az árban.</p>
           </li>
           <li>
-            <h3>Átadás és betanítás</h3>
+            <h3>Átadás és karbantartás</h3>
             <p class="process-time">Utána 30 napig ingyenes hibajavítás</p>
-            <p>Megkapsz minden hozzáférést, és megmutatom, hogyan módosítod a szövegeket, képeket. A rendszer a tiéd.</p>
+            <p>A domain és a weboldal a te tulajdonod. A módosításokat, frissítéseket és a mentést én viszem tovább egy havi karbantartási csomagban: te szólsz, én megcsinálom.</p>
           </li>
         </ol>
       </div>
@@ -404,7 +411,7 @@
           </div>
           <div>
             <h3>Minden a tiéd</h3>
-            <p>A domain a te neveden, a kódot és minden hozzáférést átadom. Ha később mással dolgoznál tovább, azt is megteheted.</p>
+            <p>A domain és a weboldal a te tulajdonod, a te neveden. Nem vagy hozzám kötve: ha egyszer mással dolgoznál tovább, mindent magaddal viszel.</p>
           </div>
           <div>
             <h3>Nincs hűségidő</h3>
@@ -470,7 +477,7 @@
           </details>
           <details>
             <summary>Kié lesz a weboldal és a domain?</summary>
-            <p>A tiéd. A domaint a te nevedre regisztráljuk, a kódot, a tárhely és az automatizálások hozzáféréseit átadom. Nem vagy hozzám kötve: ha később mással dolgoznál, mindent vihetsz.</p>
+            <p>A tiéd. A domaint a te nevedre regisztráljuk, és a weboldal is a te tulajdonod. A karbantartást én végzem, de nem vagy hozzám kötve: ha egyszer mással dolgoznál tovább, mindent magaddal viszel.</p>
           </details>
           <details>
             <summary>Mi a helyzet a tárhellyel és a domainnel?</summary>
@@ -478,7 +485,7 @@
           </details>
           <details>
             <summary>Kell havidíjat fizetnem?</summary>
-            <p>Nem kötelező. Az oldal havidíj nélkül is működik. Ha szeretnéd, hogy rendszeresen frissítsem, mentsem és bővítsem, arra külön, előre rögzített díjat ajánlok. Ha egy automatizálás fizetős szolgáltatást használ, annak díját előre megmondom.</p>
+            <p>Az oldal havidíj nélkül is működik. A módosításokat, frissítéseket, biztonsági mentést és felügyeletet egy havi karbantartási csomagban vállalom, a díját ajánlatban rögzítem. Ha egy automatizálás fizetős szolgáltatást használ, annak díját is előre megmondom.</p><!-- TODO: karbantartási díj -->
           </details>
           <details>
             <summary>Mi a helyzet a GDPR-ral?</summary>
@@ -490,7 +497,7 @@
           </details>
           <details>
             <summary>Mi van, ha később módosítani kell valamit?</summary>
-            <p>A szövegeket és a képeket megtanítom módosítani. Nagyobb változtatást vagy új funkciót kérésre megcsinálok, előre megbeszélt áron. Átadás után 30 napig a hibajavítás ingyenes.</p>
+            <p>Szólsz, és megcsinálom. A szövegek, képek és árak frissítése a havi karbantartási csomag része, nem kell hozzá semmit megtanulnod. Új funkciót előre megbeszélt áron építek. Átadás után 30 napig a hibajavítás ingyenes.</p>
           </details>
           <details>
             <summary>Kell hozzá mesterséges intelligencia?</summary>
@@ -513,7 +520,7 @@
         </div>
 
         <form class="lead-form" action="https://formsubmit.co/szalai2003@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Új VEYRO érdeklődés"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://gellert4.github.io/Autonomation/thanks.html">
+          <input type="hidden" name="_subject" value="Új VEYRO érdeklődés"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://gellert4.github.io/Autonomation/thanks.html"><input type="hidden" name="lang" value="hu">
           <div class="honeypot" aria-hidden="true"><label for="f-honey">Ezt a mezőt hagyd üresen</label><input class="honeypot" id="f-honey" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
 
           <div class="field">
@@ -569,6 +576,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261206" defer></script>
+  <script src="assets/js/site.js?v=20261207" defer></script>
 </body>
 </html>
