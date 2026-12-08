@@ -18,7 +18,7 @@
 | 9 | Közösségi média tartalom (`content/`) | kész |
 | 10 | Automatikus posztolás előkészítése (`tools/social/`) | kész |
 | 11 | Üzleti dokumentumok (`docs/`) | kész |
-| 12 | Domain-átállás ellenőrzése, `DNS-BEALLITAS.md` | hátra van |
+| 12 | Domain-átállás ellenőrzése, `DNS-BEALLITAS.md` | kész |
 | 13 | Reggeli jelentés, ellenőrzések, push, PR | hátra van |
 
 ## Döntések
@@ -39,3 +39,4 @@
 - 00:05 Közösségi tartalom: naptár, 6 karusszel (36 PNG, `content/render.py`), 8 reels-forgatókönyv, bio. A logók `assets/brand/` alá kerültek.
 - 00:25 `tools/social/`: TERV.md (Meta + TikTok, források), dry-run ütemező (élesen nem fut), MotoQueue-elemzés (a motoqueue repó csak olvasva). **Döntés:** Meta automatizálva, TikTok kézzel (audit nélkül csak privát poszt).
 - 00:55 `docs/`: árlista (karbantartási díj JAVASLAT-ként: 9 900 / 19 900 Ft/hó a piaci 8–25 ezer Ft/hó sáv alapján), ajánlatsablon, szerződéstervezet (ügyvédi ellenőrzésre), onboarding, EGYENI-VALLALKOZAS.md. Nyomtatható HTML: `tools/docs_html.py` → `docs/nyomtathato/`.
+- 01:10 PR #3 átnézve (`research/pr3-attekintes.md`): CNAME, URL-ek, security.txt rendben, az űrlap action/method változatlan; nincs mergelve. Próba-merge: csak a `sitemap.xml` ütközik. `DNS-BEALLITAS.md` kész; a Cloudflare-dokumentációk MX-eltérése a BLOCKERS-ben.
