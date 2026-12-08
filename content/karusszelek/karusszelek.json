@@ -1,0 +1,73 @@
+{
+  "_leiras": "Karusszelposztok forrása. Új karusszel: másolj le egy elemet, írd át, és futtasd: python content/render.py. Diatípusok: cover, point, compare, steps, end. Emoji és kitalált statisztika nélkül.",
+  "karusszelek": [
+    {
+      "slug": "01-5-jel-ugyfeleket-veszit",
+      "dias": [
+        {"type": "cover", "kicker": "Weboldal", "title": "5 jel, hogy a weboldalad ügyfeleket veszít", "sub": "És mit tehetsz ellene még ezen a héten."},
+        {"type": "point", "n": "1", "title": "Öt másodperc alatt nem derül ki, mit csinálsz és hol", "text": "Az első képernyőn egy mondat: mit, kinek, hol. Például: „Autójavítás Balatonfűzfőn, időpont akár holnapra.”"},
+        {"type": "point", "n": "2", "title": "Telefonon kínszenvedés", "text": "Nyisd meg a saját oldaladat mobilnetről. Egy kézzel megtalálod a telefonszámot és az ajánlatkérést?"},
+        {"type": "point", "n": "3", "title": "Nincs egyértelmű következő lépés", "text": "Egy fő gomb, ami mindenhol ugyanazt mondja: „Időpontot kérek” vagy „Ajánlatot kérek”. Kattintható telefonszám."},
+        {"type": "point", "n": "4", "title": "Semmi ár, semmi arc", "text": "Induló árak, egy fotó rólad, a településed neve. Egy kis cégnél ez adja a bizalmat."},
+        {"type": "point", "n": "5", "title": "A megkeresés elvész", "text": "Küldj magadnak próbaüzenetet az űrlapodról. Megjött? Hova? Kapott a feladó visszaigazolást?"},
+        {"type": "end", "title": "Átnézzem a tiédet?", "text": "Írj pár mondatot, és leírom, mit javítanék először.", "cta": "Ajánlatot kérek"}
+      ]
+    },
+    {
+      "slug": "02-mi-tortenik-urlap-kitoltes-utan",
+      "dias": [
+        {"type": "cover", "kicker": "Automatizálás", "title": "Mi történik, amikor valaki kitölti az űrlapot?", "sub": "Egy jól beállított rendszerben öt dolog, mind magától."},
+        {"type": "steps", "title": "Példa: este 21:04-kor valaki időpontot kér", "items": ["Bekerül egy rendezett táblázatba: név, elérhetőség, mit szeretne", "Te értesítést kapsz a telefonodra", "Ő azonnal visszaigazolást kap e-mailben", "Ha 3 napig nincs válasz, te kapsz emlékeztetőt", "Hétfőn egy összefoglaló: mi jött a héten"]},
+        {"type": "point", "n": "!", "title": "És mi történik, ha nincs ilyen rendszer?", "text": "A levél egy postafiókba fut, amit reggel nézel meg. Addigra Péter már máshol kért időpontot."},
+        {"type": "point", "n": "?", "title": "Kell hozzá drága program?", "text": "Nem. Gmail vagy Outlook, Google Naptár, egy táblázat, és egy összekötő eszköz, például n8n."},
+        {"type": "end", "title": "Nálad hogy megy ez most?", "text": "Írd meg, és megmondom, mit lehetne egyszerűsíteni.", "cta": "Ajánlatot kérek"}
+      ]
+    },
+    {
+      "slug": "03-elotte-utana-foglalas",
+      "dias": [
+        {"type": "cover", "kicker": "Előtte / utána", "title": "Egy foglalás útja egy szalonban", "sub": "Ugyanaz a vendég, ugyanaz az időpont. Két különböző este."},
+        {"type": "compare", "title": "Az időpontkérés", "before": "Messenger 22:30-kor, válasz másnap délben, mert festés közben nem értél rá", "after": "A vendég este kiválasztja a szabad időpontot, és pár másodperc múlva visszaigazolást kap"},
+        {"type": "compare", "title": "Az időpont előtt", "before": "Elfelejti, nem jön el, egy óra kiesik a napból", "after": "Előző nap automatikus emlékeztető, egy linkkel le is mondhatja"},
+        {"type": "compare", "title": "A kezelés után", "before": "Elégedetten hazamegy, és soha nem ír értékelést", "after": "Másnap udvarias köszönő levél a Google-értékelés linkjével, minden vendégnek ugyanúgy"},
+        {"type": "end", "title": "Ezt szeretnéd te is?", "text": "Weboldal és foglalás, Veszprémtől a Balaton-partig.", "cta": "Ajánlatot kérek"}
+      ]
+    },
+    {
+      "slug": "04-weboldal-ajanlat-mire-figyelj",
+      "dias": [
+        {"type": "cover", "kicker": "Mielőtt aláírod", "title": "6 kérdés, amit tegyél fel minden weboldal-ajánlatnál", "sub": "Hogy ne egy év múlva derüljön ki."},
+        {"type": "point", "n": "1", "title": "Fix ár, vagy csak „-tól”?", "text": "Kérj írásban fix árat arra, amit megbeszéltetek."},
+        {"type": "point", "n": "2", "title": "Kinek a nevén lesz a domain?", "text": "A tiéden. Ha a fejlesztő nevén van, nem a tiéd."},
+        {"type": "point", "n": "3", "title": "Mi történik, ha felmondod?", "text": "Van olyan havidíjas modell, ahol felmondás után az oldal megszűnik. Kérdezz rá."},
+        {"type": "point", "n": "4", "title": "Mennyi a havi vagy éves díj?", "text": "Tárhely, domain, karbantartás, és van-e hűségidő."},
+        {"type": "point", "n": "5", "title": "Hány módosítási kör van az árban?", "text": "És mennyibe kerül, ha később valamit cserélni kell?"},
+        {"type": "point", "n": "6", "title": "Meddig javítják ingyen a hibákat?", "text": "Átadás után legalább egy hónap legyen."},
+        {"type": "end", "title": "Kérdésed van egy ajánlatról?", "text": "Szívesen átnézem, akkor is, ha nem velem dolgozol.", "cta": "Írj nekem"}
+      ]
+    },
+    {
+      "slug": "05-google-cegprofil-beallitasok",
+      "dias": [
+        {"type": "cover", "kicker": "Google Cégprofil", "title": "5 beállítás, hogy a környéken megtaláljanak", "sub": "A Google saját súgója alapján."},
+        {"type": "point", "n": "1", "title": "A valódi neved, kulcsszavak nélkül", "text": "„Kovács Fodrászat – olcsó hajvágás Veszprém” nem jó. A Google ezért fel is függesztheti a profilt."},
+        {"type": "point", "n": "2", "title": "Kevés, pontos kategória", "text": "Az elsődleges kategória a legfontosabb. Inkább egy pontos, mint öt általános."},
+        {"type": "point", "n": "3", "title": "Szezonális nyitvatartás", "text": "A Balatonnál ez kulcs. Aki a rossz nyitvatartás miatt hiába jön el, nem jön vissza."},
+        {"type": "point", "n": "4", "title": "Link a foglaláshoz", "text": "Ne csak a főoldalra vigyen, hanem oda, ahol időpontot vagy ajánlatot lehet kérni."},
+        {"type": "point", "n": "5", "title": "Értékelést mindenkitől kérj", "text": "A Google tiltja, hogy csak az elégedettektől kérj, vagy kedvezményt adj érte."},
+        {"type": "end", "title": "Beállítsuk együtt?", "text": "Cégprofil és weboldal, hogy egymást erősítsék.", "cta": "Ajánlatot kérek"}
+      ]
+    },
+    {
+      "slug": "06-kie-a-weboldalad",
+      "dias": [
+        {"type": "cover", "kicker": "Tulajdonjog", "title": "Kié a weboldalad?", "sub": "Három kérdés, amire érdemes tudni a választ, mielőtt baj van."},
+        {"type": "point", "n": "1", "title": "Kinek a nevén van a domain?", "text": "Nézd meg a domain-regisztrátornál. Ha nem a tiéd, kérd át, amíg jóban vagytok."},
+        {"type": "point", "n": "2", "title": "Hozzáférsz a tárhelyhez?", "text": "Legyen meg a belépési adat, vagy legalább tudd, kinél van."},
+        {"type": "point", "n": "3", "title": "Mi történik, ha váltanál?", "text": "Ha a szerződés szerint felmondás után az oldal megszűnik, az nem a te oldalad, hanem bérlemény."},
+        {"type": "point", "n": "47N", "title": "Nálam így megy", "text": "A domain és az oldal a te neveden. A módosításokat havidíjért én végzem, de bármikor továbbviheted."},
+        {"type": "end", "title": "Kérdésed van?", "text": "Írj, és megnézzük, nálad mi kié.", "cta": "Írj nekem"}
+      ]
+    }
+  ]
+}
