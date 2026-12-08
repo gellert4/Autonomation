@@ -32,7 +32,7 @@ a { color: #B34A00; }
 
 .hero { padding: clamp(48px, 7vw, 104px) 0; background-color: var(--steel); background-image: repeating-linear-gradient(135deg, var(--steel) 0 22px, #262B30 22px 44px); color: #fff; }
 .hero-grid { display: grid; gap: 40px; align-items: end; }
-.kicker { color: var(--orange); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .875rem; margin-bottom: 14px; }
+.services-line { color: var(--orange); font-weight: 700; font-size: 1.0625rem; margin: 14px 0 0; }
 .hero h1 { font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.6rem); max-width: 14ch; }
 .lead { margin-top: 18px; max-width: 48ch; font-size: 1.125rem; color: #D7DADC; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -60,7 +60,7 @@ a { color: #B34A00; }
 
 .book { display: grid; gap: 32px; }
 @media (min-width: 900px) { .book { grid-template-columns: 5fr 7fr; gap: 64px; } }
-.form { display: grid; gap: 8px; padding: clamp(20px, 4vw, 36px); background: #fff; border-top: 6px solid var(--orange); border-radius: 4px; }
+.form { display: grid; gap: 8px; padding: clamp(20px, 4vw, 36px); background: #fff; border-radius: 4px; box-shadow: 0 1px 0 #C9CDD0; }
 .form label { font-weight: 650; margin-top: 8px; display: block; }
 .form input:not([type=checkbox]), .form textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid #C9CDD0; border-radius: 4px; font: inherit; }
 .form input:focus-visible, .form textarea:focus-visible { outline: none; border-color: var(--graphite); box-shadow: 0 0 0 3px rgba(255, 122, 26, .45); }
