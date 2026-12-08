@@ -15,9 +15,9 @@
 | 6 | Tudástár, 4 cikk (`blog/`) | kész |
 | 7 | Ügyfélszerző rendszer (`tools/outreach/`) | kész |
 | 8 | n8n (`n8n/`) | kész |
-| 9 | Közösségi média tartalom (`content/`) | folyamatban |
-| 10 | Automatikus posztolás előkészítése (`tools/social/`) | hátra van |
-| 11 | Üzleti dokumentumok (`docs/`) | hátra van |
+| 9 | Közösségi média tartalom (`content/`) | kész |
+| 10 | Automatikus posztolás előkészítése (`tools/social/`) | kész |
+| 11 | Üzleti dokumentumok (`docs/`) | kész |
 | 12 | Domain-átállás ellenőrzése, `DNS-BEALLITAS.md` | hátra van |
 | 13 | Reggeli jelentés, ellenőrzések, push, PR | hátra van |
 
@@ -36,3 +36,6 @@
 - 23:05 Demók (3 + listaoldal), tudástár (4 cikk + lista), sitemap (23 URL), `tools/domain-switch.py`.
 - 23:20 Ügyfélszerző eszközök. **Döntés:** egy kiegészítő `cegforma` oszlop került a CSV-be; egyéni vállalkozónál a vázlat figyelmeztetést kap (Grt. 6. §). A `leads.csv` és a `drafts/` gitignore-ban.
 - 23:40 n8n: compose (`docker compose config` rendben), 3 workflow (JS-szintaxis ellenőrizve, az űrlaplevél-feldolgozó mintaadattal tesztelve), DEPLOY, CRM-SEMA. **Döntés:** az 1. workflow a FormSubmit e-mailjét figyeli Gmailben, így az űrlaphoz nem kell nyúlni.
+- 00:05 Közösségi tartalom: naptár, 6 karusszel (36 PNG, `content/render.py`), 8 reels-forgatókönyv, bio. A logók `assets/brand/` alá kerültek.
+- 00:25 `tools/social/`: TERV.md (Meta + TikTok, források), dry-run ütemező (élesen nem fut), MotoQueue-elemzés (a motoqueue repó csak olvasva). **Döntés:** Meta automatizálva, TikTok kézzel (audit nélkül csak privát poszt).
+- 00:55 `docs/`: árlista (karbantartási díj JAVASLAT-ként: 9 900 / 19 900 Ft/hó a piaci 8–25 ezer Ft/hó sáv alapján), ajánlatsablon, szerződéstervezet (ügyvédi ellenőrzésre), onboarding, EGYENI-VALLALKOZAS.md. Nyomtatható HTML: `tools/docs_html.py` → `docs/nyomtathato/`.
