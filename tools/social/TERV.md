@@ -63,7 +63,7 @@ A MotoQueue már a Facebook-bejelentkezéses változatot használja (`graph.face
 
 ## Mit lehet újrahasznosítani a MotoQueue / MotoSync kódból
 
-A `C:\Users\Gellért Szalai\programming\motoqueue` repót **csak olvastam, nem módosítottam** (a mappában vannak más, nem commitolt változások, azokhoz sem nyúltam).
+A helyi `programming/motoqueue` repót **csak olvastam, nem módosítottam** (a mappában vannak más, nem commitolt változások, azokhoz sem nyúltam).
 
 | MotoQueue-elem | Mire jó itt | Hogyan |
 |---|---|---|

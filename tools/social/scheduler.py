@@ -84,6 +84,7 @@ def check_row(row: dict, env: dict[str, str]) -> list[str]:
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Posztütemező váz. Csak --dry-run módban fut.")
     ap.add_argument("--dry-run", action="store_true", help="csak kiírja, mi történne (kötelező)")
     ap.add_argument("--plan", default=str(HERE / "plan.example.csv"))
