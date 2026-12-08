@@ -11,11 +11,11 @@
 | 2 | Weboldal-audit és javítások | kész (a végső mérés a 13. feladatnál) |
 | 3 | „Munkáim” oldal (HU + EN) | kész |
 | 4 | Iparági aloldalak (4 × HU + EN) | kész (sitemap a 6. feladattal együtt) |
-| 5 | Bemutató oldalak (`demo/`) | hátra van |
-| 6 | Tudástár, 4 cikk (`blog/`) | folyamatban |
-| 7 | Ügyfélszerző rendszer (`tools/outreach/`) | hátra van |
-| 8 | n8n (`n8n/`) | hátra van |
-| 9 | Közösségi média tartalom (`content/`) | hátra van |
+| 5 | Bemutató oldalak (`demo/`) | kész |
+| 6 | Tudástár, 4 cikk (`blog/`) | kész |
+| 7 | Ügyfélszerző rendszer (`tools/outreach/`) | kész |
+| 8 | n8n (`n8n/`) | kész |
+| 9 | Közösségi média tartalom (`content/`) | folyamatban |
 | 10 | Automatikus posztolás előkészítése (`tools/social/`) | hátra van |
 | 11 | Üzleti dokumentumok (`docs/`) | hátra van |
 | 12 | Domain-átállás ellenőrzése, `DNS-BEALLITAS.md` | hátra van |
@@ -33,3 +33,6 @@
 - 22:50 Iparági oldalak HU + EN, lábléc-navigáció minden oldalon, 360 px-es túlcsordulás és fejlécgomb-tördelés javítva.
 - **Döntés:** a tudástár csak magyar (a feladat magyar cikkeket kér); a blog oldalain az EN váltó az angol főoldalra visz.
 - **Döntés:** a demóoldalak `noindex`-esek és nincsenek a sitemapben, hogy a kitalált cégek ne jelenjenek meg a Google-ben.
+- 23:05 Demók (3 + listaoldal), tudástár (4 cikk + lista), sitemap (23 URL), `tools/domain-switch.py`.
+- 23:20 Ügyfélszerző eszközök. **Döntés:** egy kiegészítő `cegforma` oszlop került a CSV-be; egyéni vállalkozónál a vázlat figyelmeztetést kap (Grt. 6. §). A `leads.csv` és a `drafts/` gitignore-ban.
+- 23:40 n8n: compose (`docker compose config` rendben), 3 workflow (JS-szintaxis ellenőrizve, az űrlaplevél-feldolgozó mintaadattal tesztelve), DEPLOY, CRM-SEMA. **Döntés:** az 1. workflow a FormSubmit e-mailjét figyeli Gmailben, így az űrlaphoz nem kell nyúlni.

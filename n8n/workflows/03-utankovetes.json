@@ -1,0 +1,215 @@
+{
+  "name": "47N – 3. Utánkövetés: 3 napja válasz nélküli ajánlatok",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Utánkövetés\nMunkanapokon 8:30-kor megkeresi azokat a sorokat, ahol az Állapot „Ajánlat kint”, az ajánlat (vagy az utolsó kapcsolat) legalább 3 napja volt, és még nem ment emlékeztető. Telegramon szól, és beírja a dátumot az „Emlékeztető küldve” oszlopba, hogy ne ismételje.\n\nA dátumokat ÉÉÉÉ-HH-NN formában írd a táblázatba.",
+        "height": 300,
+        "width": 380
+      },
+      "id": "ffe203a5-3070-5448-91aa-1fbef0268fd5",
+      "name": "Megjegyzés",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "20e25b72-ff8d-56f9-a83a-8c3c3498b2bd",
+      "name": "Minden munkanap 8:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "IDE_A_GOOGLE_SHEETS_TABLAZAT_AZONOSITOJA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Érdeklődők",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "43c5f024-566b-5979-a81b-4b91b744bff6",
+      "name": "Google Sheets: összes sor",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_SHEETS",
+          "name": "Google Sheets (47N) – állítsd be"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ajánlat kint, legalább 3 napja, és még nem ment rá emlékeztető\nconst DAYS = 3;\nconst limit = Date.now() - DAYS * 24 * 3600 * 1000;\nconst parse = s => s ? Date.parse(String(s).trim()) : NaN;  // ÉÉÉÉ-HH-NN vagy ISO dátum\nreturn $input.all()\n  .map(i => i.json)\n  .filter(r => r['Állapot'] === 'Ajánlat kint' && !r['Emlékeztető küldve'])\n  .filter(r => {\n    const sent = parse(r['Ajánlat küldve']);\n    const last = parse(r['Utolsó kapcsolat']);\n    const ref = Math.max(isNaN(sent) ? 0 : sent, isNaN(last) ? 0 : last);\n    return ref > 0 && ref <= limit;\n  })\n  .map(r => ({ json: { ...r, uzenet: `Utánkövetés: ${r['Név']} (${r['E-mail']}) – ${r['Szolgáltatás']}\\nAz ajánlat ${r['Ajánlat küldve']} óta kint van${r['Ajánlat összege'] ? ', ' + r['Ajánlat összege'] : ''}. Írj rá, vagy állítsd át az állapotot.`, ma: new Date().toISOString().slice(0, 10) } }));"
+      },
+      "id": "cf0da5a5-88a9-5ca5-a728-982ee3819382",
+      "name": "3 napja válasz nélküli ajánlatok",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "IDE_A_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.uzenet }}",
+        "additionalFields": {}
+      },
+      "id": "2cd2f898-4ff9-55cb-ab2d-3e7c9594ffa9",
+      "name": "Telegram: emlékeztető",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        -100
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER_TELEGRAM",
+          "name": "Telegram bot (47N) – állítsd be"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "IDE_A_GOOGLE_SHEETS_TABLAZAT_AZONOSITOJA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Érdeklődők",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json['ID'] }}",
+            "Emlékeztető küldve": "={{ $json.ma }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Emlékeztető küldve",
+              "displayName": "Emlékeztető küldve",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c5dce5c6-1329-5425-8754-178bf906c459",
+      "name": "Google Sheets: emlékeztető jelölése",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_SHEETS",
+          "name": "Google Sheets (47N) – állítsd be"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Minden munkanap 8:30": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: összes sor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: összes sor": {
+      "main": [
+        [
+          {
+            "node": "3 napja válasz nélküli ajánlatok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 napja válasz nélküli ajánlatok": {
+      "main": [
+        [
+          {
+            "node": "Telegram: emlékeztető",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets: emlékeztető jelölése",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Budapest",
+    "saveDataSuccessExecution": "none"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "tags": [],
+  "staticData": null
+}

@@ -1,0 +1,230 @@
+{
+  "name": "47N – 1. Új érdeklődő → táblázat, visszaigazolás, Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Új érdeklődő\nA weboldal űrlapja (FormSubmit) e-mailt küld. Ez a workflow figyeli a Gmailt, kinyeri a mezőket, sort ír a táblázatba, visszaigazolást küld az érdeklődőnek, és Telegramon szól.\n\nBeállítás: a 3 hitelesítő adat (Gmail, Google Sheets, Telegram), a táblázat azonosítója és a Telegram chat ID. Részletek: DEPLOY.md.\n\nAz űrlaphoz NEM kell nyúlni.",
+        "height": 300,
+        "width": 380
+      },
+      "id": "ffe203a5-3070-5448-91aa-1fbef0268fd5",
+      "name": "Megjegyzés",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "from:formsubmit.co newer_than:1d",
+          "readStatus": "unread"
+        },
+        "options": {}
+      },
+      "id": "91e666c4-0192-5710-9fcb-1d344ef10367",
+      "name": "Gmail: új FormSubmit levél",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_GMAIL",
+          "name": "Gmail (47N) – állítsd be"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "47n-uj-erdeklodo",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "6a5c7fef-c75e-5bde-9ce8-2df2eb8999b4",
+      "name": "Webhook (későbbi saját űrlaphoz)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "ecc6340b-94ab-598a-a50e-90471ba97935"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Két forrásból jöhet adat:\n// 1) Gmail-trigger: a FormSubmit „table” sablonú levele (a weboldal mostani űrlapja ezt küldi)\n// 2) Webhook: ha később saját űrlapfeldolgozásra álltok át, ugyanezekkel a mezőnevekkel\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  let f = {};\n  if (j.body && (j.body.email || j.body.name)) {\n    f = j.body;                                   // webhook\n  } else {\n    const html = j.html || j.textHtml || '';\n    const re = /<tr[^>]*>\\s*<t[dh][^>]*>([\\s\\S]*?)<\\/t[dh]>\\s*<td[^>]*>([\\s\\S]*?)<\\/td>/gi;\n    let m;\n    const clean = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();\n    while ((m = re.exec(html)) !== null) f[clean(m[1])] = clean(m[2]);\n    if (!f.email && j.text) {                     // tartalék: sima szöveges levél „mező: érték” soraiból\n      for (const line of String(j.text).split(/\\r?\\n/)) {\n        const mm = line.match(/^\\s*([a-z_]+)\\s*[:\\t]\\s*(.+)$/i);\n        if (mm) f[mm[1]] = mm[2].trim();\n      }\n    }\n  }\n  if (!f.email) continue;                         // nem érdeklődő levél\n  const now = new Date();\n  out.push({ json: {\n    'ID': 'E-' + now.toISOString().replace(/[-:T]/g, '').slice(0, 12) + '-' + Math.floor(Math.random() * 900 + 100),\n    'Beérkezett': now.toISOString(),\n    'Név': f.name || '',\n    'E-mail': f.email,\n    'Telefon': f.phone || '',\n    'Szolgáltatás': f.service || '',\n    'Üzenet': f.problem || '',\n    'Nyelv': (f.lang || 'hu').toLowerCase().startsWith('en') ? 'en' : 'hu',\n    'Forrás': j.body ? 'webhook' : 'weboldal (FormSubmit)',\n    'Hozzájárulás': f.privacy_consent ? 'igen' : '',\n    'Állapot': 'Új',\n    'Ajánlat összege': '', 'Ajánlat küldve': '', 'Utolsó kapcsolat': '', 'Következő lépés': 'Válasz 1–2 munkanapon belül',\n    'Emlékeztető küldve': '', 'Megjegyzés': ''\n  }});\n}\nreturn out;"
+      },
+      "id": "17501e0a-c1a1-5e0a-a9ca-a26fcfe1de94",
+      "name": "Mezők kinyerése",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "IDE_A_GOOGLE_SHEETS_TABLAZAT_AZONOSITOJA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Érdeklődők",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "e63450fa-696b-5d27-912e-a02715302c70",
+      "name": "Google Sheets: új sor",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        520,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_SHEETS",
+          "name": "Google Sheets (47N) – állítsd be"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Mezők kinyerése').item.json['E-mail'] }}",
+        "subject": "={{ $('Mezők kinyerése').item.json['Nyelv'] === 'en' ? 'Thanks, I got your message – 47N Digital' : 'Megkaptam az üzeneted – 47N Digital' }}",
+        "emailType": "text",
+        "message": "={{ $('Mezők kinyerése').item.json['Nyelv'] === 'en'\n? `Hi ${$('Mezők kinyerése').item.json['Név']},\n\nthank you for getting in touch. Your message has arrived, and I'll reply by email within 1–2 working days, usually with a suggestion for a short call.\n\nGellért Szalai\n47N Digital – websites and automation\nhttps://47ndigital.hu`\n: `Szia ${$('Mezők kinyerése').item.json['Név']}!\n\nKöszönöm, hogy írtál. Az üzeneted megérkezett, és 1–2 munkanapon belül válaszolok e-mailben, általában egy rövid beszélgetés javaslatával.\n\nSzalai Gellért\n47N Digital – weboldal és automatizálás\nhttps://47ndigital.hu` }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Szalai Gellért (47N Digital)",
+          "replyTo": "info@47ndigital.hu"
+        }
+      },
+      "id": "2942d782-5d83-5657-953c-9b5db106aa9b",
+      "name": "Visszaigazolás az érdeklődőnek",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_GMAIL",
+          "name": "Gmail (47N) – állítsd be"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "IDE_A_TELEGRAM_CHAT_ID",
+        "text": "=Új érdeklődő ({{ $('Mezők kinyerése').item.json['Nyelv'] }})\n{{ $('Mezők kinyerése').item.json['Név'] }} – {{ $('Mezők kinyerése').item.json['E-mail'] }}\nSzolgáltatás: {{ $('Mezők kinyerése').item.json['Szolgáltatás'] }}\n{{ $('Mezők kinyerése').item.json['Üzenet'].slice(0, 500) }}",
+        "additionalFields": {
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "15fddb17-eb74-5e19-88b0-f6f65d1112c0",
+      "name": "Telegram: értesítés nekem",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        200
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER_TELEGRAM",
+          "name": "Telegram bot (47N) – állítsd be"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Gmail: új FormSubmit levél": {
+      "main": [
+        [
+          {
+            "node": "Mezők kinyerése",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook (későbbi saját űrlaphoz)": {
+      "main": [
+        [
+          {
+            "node": "Mezők kinyerése",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mezők kinyerése": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: új sor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: új sor": {
+      "main": [
+        [
+          {
+            "node": "Visszaigazolás az érdeklődőnek",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram: értesítés nekem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Budapest",
+    "saveDataSuccessExecution": "none"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "tags": [],
+  "staticData": null
+}
