@@ -5,6 +5,13 @@ A közönség Veszprém megyei és balatoni kisvállalkozó: szervizes, fodrász
 
 Az előző verzió fekete alapú, neonzöld, üveghatású „AI SaaS” esztétikát használt. Ez generikus, és nem a „megbízható helyi szakember” érzetét kelti. Az új irány: **világos, nyugodt, anyagszerű, a Balaton-felvidék színeiből**, egyetlen erős vizuális pillanattal (a görgetésre összeálló rendszer).
 
+## Logó
+- **Jel:** 47N monogram egyetlen alakzatban (`47n-mark.svg`, viewBox 478×232). A 7-es negatív térként jelenik meg a 4 és az N között.
+- **Geometria:** betűnként párhuzamos átlók, 56 egység függőleges és 48 egység vízszintes vonalvastagság. Ne torzítsd, ne rajzold újra; csak a színe változhat.
+- **Vízszintes változat (fejléc):** jel + „DIGITAL” (Schibsted Grotesk 700, nagybetű, 0,22em betűköz), a jel magassága a felirat versal-magasságának kb. kétszerese.
+- **Színváltozatok:** bazalt mészkövön (alap), mészkő bazalton, mészkő jádén (favikon, profilkép), neon menta csak sötét alapon.
+- **Szabad tér:** a jel körül legalább a 4-es szárvastagságának megfelelő üres hely.
+
 ## Szín
 A paletta a tájból jön: mészkő, bazalt (Badacsony, Szent György-hegy), a Balaton tejes jádezöldje, és napfény a kis jelzésekhez.
 
@@ -16,6 +23,7 @@ A paletta a tájból jön: mészkő, bazalt (Badacsony, Szent György-hegy), a B
 | Kő | `#5B6560` | másodlagos szöveg (AA kontraszt mészkövön: 5,6:1) |
 | Jáde | `#0F6E5C` | fő akció, linkek, aktív állapot (AA fehérrel: 6,1:1) |
 | Tó | `#BFE3D6` | halvány jáde felület, kiemelés sötét alapon |
+| Neon menta | `#3CF2A6` | csak a fő akciógomb („Ajánlatot kérek”, „Elküldöm”) sötét szöveggel; máshol nem |
 | Napfény | `#F2C14E` | apró állapotjelzők a folyamatábrán (új tétel, értesítés) – szövegre nem |
 | Vonal | `#D5D9D3` | elválasztók, keretek |
 
