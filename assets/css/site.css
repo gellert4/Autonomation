@@ -1,4 +1,4 @@
-/* VEYRO – design rendszer: lásd DESIGN.md */
+/* 47N Digital – design rendszer: lásd DESIGN.md */
 
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -26,6 +26,8 @@
   --stone: #5B6560;
   --jade: #0F6E5C;
   --jade-dark: #0A5546;
+  --neon: #3CF2A6;        /* csak a fő akciógombokon: ide nézzen először a szem */
+  --neon-hover: #24DE92;
   --lake: #BFE3D6;
   --sun: #F2C14E;
   --sun-soft: #FBEDC4;
@@ -103,6 +105,11 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .button-ghost { background: transparent; color: var(--basalt); box-shadow: inset 0 0 0 1.5px var(--basalt); }
 .button-ghost:hover { background: var(--basalt); color: var(--paper); }
 .button-small { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
+/* Neon fő akció: az oldalon csak az "Ajánlatot kérek" és az "Elküldöm" kapja meg.
+   Sötét szöveg a neonon (10,7:1), a bazalt alsó él adja meg a gomb körvonalát világos háttéren. */
+.button-neon { background: var(--neon); color: var(--basalt); box-shadow: 0 3px 0 var(--basalt); }
+.button-neon:hover { background: var(--neon-hover); box-shadow: 0 3px 0 var(--basalt), 0 0 0 6px rgba(60, 242, 166, .28); }
+.button-neon:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--basalt); }
 
 /* Header */
 .site-header {
@@ -113,8 +120,8 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .header-inner { display: flex; align-items: center; gap: 16px; height: var(--header-h); }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--basalt); text-decoration: none; font-weight: 800; letter-spacing: .14em; font-size: 1.0625rem; }
-.brand img { width: 32px; height: 32px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--basalt); text-decoration: none; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: 1rem; white-space: nowrap; }
+.brand img { width: auto; height: 27px; }
 .nav { margin-left: auto; }
 .nav ul { display: flex; gap: 4px; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--basalt); text-decoration: none; font-weight: 550; font-size: .9375rem; border-radius: 8px; }
@@ -576,4 +583,10 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 .offer > .wrap, .flow-head, .flow-sticky, .examples > .wrap, .packages > .wrap, .process > .wrap, .promise > .wrap, .about > .wrap, .faq > .wrap, .contact > .wrap, .site-footer > .wrap {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+
+/* 47N Digital: a hosszabb szóvédjegy keskeny kijelzőn is elférjen a fejlécben */
+@media (max-width: 480px) {
+  .brand { letter-spacing: .16em; font-size: .9375rem; gap: 9px; }
+  .brand img { height: 23px; }
 }

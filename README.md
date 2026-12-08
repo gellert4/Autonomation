@@ -1,4 +1,4 @@
-# VEYRO
+# 47N Digital (korábban VEYRO)
 
 Weboldal és automatizálás Veszprém megyei és balatoni kisvállalkozásoknak – Szalai Gellért, Alsóörs.
 
