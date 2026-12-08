@@ -1,4 +1,4 @@
-name: Deploy VEYRO to GitHub Pages
+name: Deploy 47N Digital to GitHub Pages
 
 on:
   push:

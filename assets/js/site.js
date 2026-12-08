@@ -1,9 +1,9 @@
-/* VEYRO – vanilla JS, nincs függőség. Minden rész önállóan hibatűrő. */
+/* 47N Digital – vanilla JS, nincs függőség. Minden rész önállóan hibatűrő. */
 (() => {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-  const safe = (name, fn) => { try { fn(); } catch (err) { console.warn(`VEYRO: ${name} kihagyva`, err); } };
+  const safe = (name, fn) => { try { fn(); } catch (err) { console.warn(`47N Digital: ${name} kihagyva`, err); } };
   const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const T = EN ? {
     menu: 'Menu', close: 'Close',

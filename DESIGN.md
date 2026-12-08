@@ -1,4 +1,4 @@
-# VEYRO design rendszer
+# 47N Digital design rendszer
 
 ## Kiindulópont
 A közönség Veszprém megyei és balatoni kisvállalkozó: szervizes, fodrász, panziós, vendéglős, burkoló, boltos. Nem fejlesztő. Azt akarja látni, hogy (1) egy valódi, elérhető ember dolgozik neki a közelben, (2) pontosan tudja, mit kap és mennyiért, (3) a rendszer kézzelfoghatóan levesz terhet a válláról.
