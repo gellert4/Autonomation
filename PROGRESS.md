@@ -8,11 +8,11 @@
 | # | Feladat | Állapot |
 |---|---|---|
 | 1 | Előkészítés (klón, ág, dokumentumok átolvasása) | kész |
-| 2 | Weboldal-audit és javítások | folyamatban |
-| 3 | „Munkáim” oldal (HU + EN) | hátra van |
-| 4 | Iparági aloldalak (4 × HU + EN) | hátra van |
+| 2 | Weboldal-audit és javítások | kész (a végső mérés a 13. feladatnál) |
+| 3 | „Munkáim” oldal (HU + EN) | kész |
+| 4 | Iparági aloldalak (4 × HU + EN) | kész (sitemap a 6. feladattal együtt) |
 | 5 | Bemutató oldalak (`demo/`) | hátra van |
-| 6 | Tudástár, 4 cikk (`blog/`) | hátra van |
+| 6 | Tudástár, 4 cikk (`blog/`) | folyamatban |
 | 7 | Ügyfélszerző rendszer (`tools/outreach/`) | hátra van |
 | 8 | n8n (`n8n/`) | hátra van |
 | 9 | Közösségi média tartalom (`content/`) | hátra van |
@@ -28,3 +28,8 @@
 
 ## Napló
 - 21:50 Repó klónozva, ág létrehozva, README / DESIGN / REPORT / audit / piackutatás átolvasva.
+- 22:10 Audit kész (Lighthouse helyett Playwright, lásd BLOCKERS). ARIA-javítások.
+- 22:30 Munkáim oldal: Rózsa Apartman (helyi repó, képernyőkép a helyi másolatról), MotoQueue (helyi repó README), Sherlock (csak a feladatleírás alapján, kép és link nélkül), 47N.
+- 22:50 Iparági oldalak HU + EN, lábléc-navigáció minden oldalon, 360 px-es túlcsordulás és fejlécgomb-tördelés javítva.
+- **Döntés:** a tudástár csak magyar (a feladat magyar cikkeket kér); a blog oldalain az EN váltó az angol főoldalra visz.
+- **Döntés:** a demóoldalak `noindex`-esek és nincsenek a sitemapben, hogy a kitalált cégek ne jelenjenek meg a Google-ben.
