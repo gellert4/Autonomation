@@ -64,3 +64,20 @@ Helyben: `python -m http.server 8080` a repó gyökeréből, majd:
 ## Utólagos átnézés
 
 Lásd a fájl végén, a „Friss szemmel” részt.
+
+## Friss szemmel (a PR megnyitása után)
+
+Az egész ágat még egyszer átnéztem, ezúttal nem a feladatlista, hanem a látogató szemével.
+
+**Javítottam:**
+- **Fejléc 320–519 px-en:** a „DIGITAL” felirat kilógott a dobozából, és 360 px-en rácsúszott a nyelvváltóra, 430 px körül pedig az egész fejléc túllógott a képernyőn. Az ok az volt, hogy a fejléc gombját egysorosra állítottam (`nowrap`), és ezért a logó szorult össze. Javítás: a logó nem zsugorodhat; 380 px alatt csak a 47N jel látszik (a „Digital” szó a képernyőolvasónak megmarad); 420–519 px-en ugyanaz a tömör fejléc, mint 419 px alatt. 320 és 980 px között 20 px-es lépésekben, 4 oldalon ellenőrizve: nincs átfedés és nincs túllógás.
+
+**Ellenőriztem, rendben van:**
+- Az új fájlokban nincs „VEYRO” (csak a jelentésekben és a régi `_subject` mezőben), nincs emoji, és nincs titokra hasonlító karaktersor (token, kulcs).
+- Mindhárom demóban többször szerepel a „Bemutató” jelölés.
+- A főoldal hero-értesítője 960 px fölött 8 px-szel túlnyúlik, de a `body { overflow-x: clip }` levágja: görgetés nem keletkezik. Ez nem az éjszakai munka része, és nem hiba.
+
+**Amit még javasolnék, de nem csináltam meg (ízlés vagy döntés kérdése):**
+- A `draft_emails.py` demólinkjei a `47ndigital.hu` címre mutatnak. Amíg a domain nem él, kézzel kell cserélni őket (a README leírja).
+- A tudástár cikkei csak magyarul vannak. Ha az angol oldal fontos, egy-két cikk fordítása jó belső link lehetne.
+- A meglévő oldalak CSS-verziószámát (`?v=20261207`) a PR #3 után érdemes `20261208`-ra emelni.

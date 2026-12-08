@@ -19,7 +19,7 @@
 | 10 | Automatikus posztolás előkészítése (`tools/social/`) | kész |
 | 11 | Üzleti dokumentumok (`docs/`) | kész |
 | 12 | Domain-átállás ellenőrzése, `DNS-BEALLITAS.md` | kész |
-| 13 | Reggeli jelentés, ellenőrzések, push, PR | hátra van |
+| 13 | Reggeli jelentés, ellenőrzések, push, PR | kész |
 
 ## Döntések
 - **Abszolút URL-ek az új oldalakon:** a `main` jelenlegi címét (`https://gellert4.github.io/Autonomation/`) használják, hogy az ág a `main`-nel konzisztens maradjon. A PR #3 (`custom-domain-47ndigital`) ezeket az új fájlokat nem ismeri, ezért ha a PR #3 bekerül, a `tools/domain-switch.py` egy lépésben átírja őket a https://47ndigital.hu/ címre.
@@ -40,3 +40,5 @@
 - 00:25 `tools/social/`: TERV.md (Meta + TikTok, források), dry-run ütemező (élesen nem fut), MotoQueue-elemzés (a motoqueue repó csak olvasva). **Döntés:** Meta automatizálva, TikTok kézzel (audit nélkül csak privát poszt).
 - 00:55 `docs/`: árlista (karbantartási díj JAVASLAT-ként: 9 900 / 19 900 Ft/hó a piaci 8–25 ezer Ft/hó sáv alapján), ajánlatsablon, szerződéstervezet (ügyvédi ellenőrzésre), onboarding, EGYENI-VALLALKOZAS.md. Nyomtatható HTML: `tools/docs_html.py` → `docs/nyomtathato/`.
 - 01:10 PR #3 átnézve (`research/pr3-attekintes.md`): CNAME, URL-ek, security.txt rendben, az űrlap action/method változatlan; nincs mergelve. Próba-merge: csak a `sitemap.xml` ütközik. `DNS-BEALLITAS.md` kész; a Cloudflare-dokumentációk MX-eltérése a BLOCKERS-ben.
+- 01:40 Végső audit (31 oldal), validate.yml helyben, REGGELI-JELENTES.md, README. Ág pusholva, **PR #4** megnyitva (https://github.com/gellert4/Autonomation/pull/4), nincs mergelve.
+- 02:00 Friss szemmel: a fejléc keskeny telefonon (320–519 px) javítva; a részletek a REGGELI-JELENTES.md végén.
