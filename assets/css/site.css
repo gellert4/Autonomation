@@ -120,8 +120,8 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .header-inner { display: flex; align-items: center; gap: 16px; height: var(--header-h); }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--basalt); text-decoration: none; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 1.0625rem; white-space: nowrap; }
-.brand img { width: 32px; height: 32px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--basalt); text-decoration: none; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: 1rem; white-space: nowrap; }
+.brand img { width: auto; height: 27px; }
 .nav { margin-left: auto; }
 .nav ul { display: flex; gap: 4px; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--basalt); text-decoration: none; font-weight: 550; font-size: .9375rem; border-radius: 8px; }
@@ -587,6 +587,6 @@ h1, h2, h3 { font-weight: 760; line-height: 1.1; letter-spacing: -0.015em; text-
 
 /* 47N Digital: a hosszabb szóvédjegy keskeny kijelzőn is elférjen a fejlécben */
 @media (max-width: 480px) {
-  .brand { letter-spacing: .03em; font-size: .9375rem; gap: 7px; }
-  .brand img { width: 24px; height: 24px; }
+  .brand { letter-spacing: .16em; font-size: .9375rem; gap: 9px; }
+  .brand img { height: 23px; }
 }
