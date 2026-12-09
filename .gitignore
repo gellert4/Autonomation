@@ -1,3 +1,9 @@
 .impeccable/
 *.stackdump
 node_modules/
+
+# Ügyfélszerzés: valódi címlista és vázlatok nem kerülnek a repóba
+tools/outreach/leads.csv
+tools/outreach/drafts/
+__pycache__/
+.env

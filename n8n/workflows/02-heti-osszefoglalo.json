@@ -1,0 +1,184 @@
+{
+  "name": "47N – 2. Heti összefoglaló az új érdeklődőkről",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Heti összefoglaló\nHétfőnként 8:00-kor végignézi az Érdeklődők lapot, és Telegramon és e-mailben elküldi: hány új érdeklődő jött az elmúlt 7 napban, szolgáltatás és állapot szerint, és hány nyitott ügy van.",
+        "height": 300,
+        "width": 380
+      },
+      "id": "ffe203a5-3070-5448-91aa-1fbef0268fd5",
+      "name": "Megjegyzés",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "7cde3183-b89e-5cba-9276-d22b33aa8ddf",
+      "name": "Hétfő 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "IDE_A_GOOGLE_SHEETS_TABLAZAT_AZONOSITOJA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Érdeklődők",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "43c5f024-566b-5979-a81b-4b91b744bff6",
+      "name": "Google Sheets: összes sor",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_SHEETS",
+          "name": "Google Sheets (47N) – állítsd be"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json);\nconst weekAgo = Date.now() - 7 * 24 * 3600 * 1000;\nconst fresh = rows.filter(r => r['Beérkezett'] && new Date(r['Beérkezett']).getTime() >= weekAgo);\nconst by = (k) => fresh.reduce((a, r) => { const v = r[k] || '–'; a[v] = (a[v] || 0) + 1; return a; }, {});\nconst fmt = o => Object.entries(o).map(([k, v]) => `  ${k}: ${v}`).join('\\n') || '  –';\nconst open = rows.filter(r => ['Új', 'Visszahívva', 'Ajánlat kint'].includes(r['Állapot']));\nconst lines = [\n  `Heti összefoglaló (${new Date(weekAgo).toLocaleDateString('hu-HU')} – ${new Date().toLocaleDateString('hu-HU')})`,\n  `Új érdeklődő: ${fresh.length}`,\n  `Szolgáltatás szerint:\\n${fmt(by('Szolgáltatás'))}`,\n  `Állapot szerint (az új érdeklődőknél):\\n${fmt(by('Állapot'))}`,\n  `Nyitott ügy összesen: ${open.length}`,\n  ...fresh.slice(0, 15).map(r => `• ${r['Név']} – ${r['Szolgáltatás']} – ${r['Állapot']}`)\n];\nreturn [{ json: { text: lines.join('\\n'), count: fresh.length } }];"
+      },
+      "id": "f67f9d5e-57f8-5e9c-96b7-b197250c5082",
+      "name": "Összefoglaló összeállítása",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "IDE_A_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "80632573-cdbe-51bf-840d-5e50f312823a",
+      "name": "Telegram: heti összefoglaló",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        -100
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER_TELEGRAM",
+          "name": "Telegram bot (47N) – állítsd be"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "gellert@47ndigital.hu",
+        "subject": "={{ '47N heti összefoglaló: ' + $json.count + ' új érdeklődő' }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7eb985ac-040b-5d8e-9b21-1989183f6cc5",
+      "name": "E-mail: heti összefoglaló",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        100
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_GMAIL",
+          "name": "Gmail (47N) – állítsd be"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Hétfő 8:00": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: összes sor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: összes sor": {
+      "main": [
+        [
+          {
+            "node": "Összefoglaló összeállítása",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Összefoglaló összeállítása": {
+      "main": [
+        [
+          {
+            "node": "Telegram: heti összefoglaló",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "E-mail: heti összefoglaló",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Budapest",
+    "saveDataSuccessExecution": "none"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "tags": [],
+  "staticData": null
+}
