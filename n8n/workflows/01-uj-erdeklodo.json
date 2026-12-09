@@ -27,7 +27,7 @@
         },
         "simple": false,
         "filters": {
-          "q": "from:formsubmit.co newer_than:1d",
+          "q": "from:(web3forms.com OR formsubmit.co) newer_than:1d",
           "readStatus": "unread"
         },
         "options": {}
