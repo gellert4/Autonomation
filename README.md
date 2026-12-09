@@ -2,7 +2,7 @@
 
 Weboldal és automatizálás Veszprém megyei és balatoni kisvállalkozásoknak – Szalai Gellért, Alsóörs.
 
-Élő oldal: https://gellert4.github.io/Autonomation/
+Élő oldal: https://47ndigital.hu/ (korábban https://gellert4.github.io/Autonomation/)
 
 ## Felépítés
 - `index.html` – főoldal (egyoldalas, magyar)
