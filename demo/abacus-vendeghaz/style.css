@@ -184,3 +184,55 @@ input, textarea { min-width: 0; }
   .hero-img { object-position: 30% 50%; }
 }
 @media (max-width: 560px) { .facts { grid-template-columns: repeat(4, 1fr); } .facts li { border-top: 0 !important; border-right: 1px solid var(--line) !important; } .facts li:nth-child(4) { border-right: 0 !important; } .facts li:nth-child(5) { display: none; } }
+
+/* ---------- Extra réteg: mozgás, évszakváltó, egy nap, ragadós gomb ---------- */
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-img { animation: kenburns 9s ease-out both; }
+.hero-text > *, .quick { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-text > :nth-child(2) { animation-delay: .1s; } .hero-text > :nth-child(3) { animation-delay: .2s; } .hero-text > :nth-child(4) { animation-delay: .3s; } .quick { animation-delay: .35s; }
+.hero h1 em { font-style: italic; color: var(--ember); }
+
+.js-on .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js-on .reveal.is-in { opacity: 1; transform: none; }
+
+/* Évszakváltó */
+.season { margin-bottom: 44px; }
+.season-tabs { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .08); margin-bottom: 18px; }
+.season-tabs button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: none; color: #CFE0DC; font: 650 1rem/1 var(--sans); cursor: pointer; transition: background .3s, color .3s; }
+.season-tabs [aria-selected="true"] { background: var(--paper); color: var(--night); }
+.season-stage { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 8; min-height: 320px; }
+.season-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s ease, transform 1.6s ease; }
+.season-copy { position: absolute; inset: 35% 0 0 0; background: linear-gradient(180deg, rgba(10, 26, 31, 0), rgba(10, 26, 31, .55) 45%, rgba(10, 26, 31, .92)); }
+.season-copy p { position: absolute; left: clamp(20px, 4vw, 40px); right: clamp(20px, 4vw, 40px); bottom: clamp(20px, 3vw, 32px); max-width: 52ch; font-size: clamp(1.05rem, .9rem + .6vw, 1.35rem); line-height: 1.45; color: #fff; transition: opacity .6s ease, transform .6s ease; }
+.season-copy b { display: block; font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem)/1.1 var(--serif); color: #fff; margin-bottom: 6px; }
+.season-stage .s-tel, .season[data-season="tel"] .s-nyar { opacity: 0; }
+.season[data-season="tel"] .s-tel { opacity: 1; }
+.season-stage p.s-tel, .season[data-season="tel"] p.s-nyar { transform: translateY(10px); }
+.season[data-season="tel"] p.s-tel { transform: none; }
+.season-img.s-tel, .season[data-season="tel"] .season-img.s-nyar { transform: scale(1.05); }
+.season[data-season="tel"] .season-img.s-tel { transform: none; }
+@media (max-width: 600px) { .season-stage { aspect-ratio: 4 / 5; } }
+
+/* Egy nap */
+.timeline { list-style: none; margin: 0; padding: 0 max(20px, calc((100vw - 1160px) / 2)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, calc((100vw - 1160px) / 2)); scrollbar-width: thin; padding-bottom: 12px; }
+.timeline li { scroll-snap-align: start; position: relative; }
+.timeline .ph img { height: auto; aspect-ratio: 4 / 5; border-radius: 14px; }
+.egynap { overflow: hidden; }
+@media (max-width: 1199px) { .timeline { grid-auto-columns: 72%; } }
+@media (min-width: 700px) and (max-width: 1199px) { .timeline { grid-auto-columns: 34%; } }
+.t-time { margin-top: 14px; font: 700 .875rem/1 var(--sans); color: var(--pool); letter-spacing: .04em; }
+.timeline h3 { font-size: 1.3rem; margin: 6px 0 4px; color: var(--night); }
+.timeline li > p:last-child { color: var(--muted); font-size: .9375rem; }
+@media (min-width: 1200px) { .timeline { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; } }
+
+/* Ragadós foglalás gomb mobilon */
+.sticky-cta { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; display: none; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: var(--ember); color: #2A1608; font-weight: 700; text-decoration: none; box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .45); transform: translateY(140%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.sticky-cta.is-on { transform: none; }
+@media (max-width: 860px) { .sticky-cta { display: flex; } .foot { padding-bottom: 96px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-img, .hero-text > *, .quick { animation: none; }
+  .js-on .reveal { opacity: 1; transform: none; transition: none; }
+  .season-img, .season-copy p, .sticky-cta { transition: none; }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu">
+<html lang="hu" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,7 +27,7 @@
       </a>
       <button class="menu" type="button" data-menu aria-controls="demo-nav" aria-expanded="false">Menü</button>
       <nav id="demo-nav" aria-label="Fő navigáció">
-        <a href="#wellness">Wellness</a><a href="#haz">A ház</a><a href="#galeria">Képek</a><a href="#naptar">Szabad napok</a><a href="#kornyek">Környék</a><a class="btn btn-small" href="#foglalas">Foglalást kérek</a>
+        <a href="#wellness">Wellness</a><a href="#egy-nap">Egy nap</a><a href="#haz">A ház</a><a href="#galeria">Képek</a><a href="#naptar">Szabad napok</a><a href="#kornyek">Környék</a><a class="btn btn-small" href="#foglalas">Foglalást kérek</a>
       </nav>
     </div>
   </header>
@@ -38,7 +38,7 @@
       <div class="wrap hero-grid">
         <div class="hero-text">
           <p class="kicker">Teljes ház 8 főig · Csopak · a strand gyalog 9 perc</p>
-          <h1 id="hero-cim">Az egész ház a tiétek. Nyáron medence, télen is meleg jakuzzi.</h1>
+          <h1 id="hero-cim">Az egész ház a tiétek. Nyáron medence, <em>télen is meleg jakuzzi.</em></h1>
           <p class="lead">Klimatizált, 120 m²-es vendégház a Balaton-felvidék lábánál: három hálószoba, két fürdő, finn szauna és saját kert grillel. Nagy családoknak és baráti társaságoknak.</p>
           <p class="rating"><span class="score">9,9</span><span>Kiváló · 21 vendégértékelés<br><small>Forrás: Szállás.hu</small></span></p>
         </div>
@@ -70,6 +70,20 @@
           <h2 id="well-cim">Saját wellness, nem kell osztozni senkivel</h2>
           <p>A ház egyben bérelhető, így a medence, a jakuzzi és a szauna is csak a ti társaságotoké.</p>
         </div>
+        <div class="season" data-season="nyar">
+          <div class="season-tabs" role="tablist" aria-label="Évszak">
+            <button type="button" role="tab" aria-selected="true" data-season-btn="nyar">Nyáron</button>
+            <button type="button" role="tab" aria-selected="false" data-season-btn="tel">Télen</button>
+          </div>
+          <div class="season-stage">
+            <img class="season-img s-nyar" src="img/kert-medence.webp" alt="Medence a kertben nyáron" loading="lazy" width="1200" height="800">
+            <img class="season-img s-tel" src="img/jakuzzi.webp" alt="Fedett jakuzzi, egész évben meleg" loading="lazy" width="1200" height="800">
+            <div class="season-copy">
+              <p class="s-nyar"><b>Nyáron</b> reggel úszás a saját medencében, délután strand gyalog 9 percre, este grill a kertben.</p>
+              <p class="s-tel"><b>Télen</b> hideg este, 38 fokos jakuzzi a szabad ég alatt, utána finn szauna. Az év bármelyik hónapjában.</p>
+            </div>
+          </div>
+        </div>
         <div class="well-grid">
           <article class="well">
             <button type="button" class="ph" data-open="jakuzzi"><img src="img/jakuzzi-kicsi.webp" alt="Fedett kültéri jakuzzi a kertben" loading="lazy" width="640" height="427"></button>
@@ -85,6 +99,22 @@
           </article>
         </div>
       </div>
+    </section>
+
+    <section class="section egynap" id="egy-nap" aria-labelledby="nap1-cim">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="nap1-cim">Egy nap az Abacusban</h2>
+          <p class="muted">Nem kell autóba ülni: a strand, a csárda és a borbár is gyalog elérhető.</p>
+        </div>
+      </div>
+      <ol class="timeline">
+        <li><button type="button" class="ph" data-open="terasz-kert"><img src="img/terasz-kert-kicsi.webp" alt="Fedett terasz a kertre" loading="lazy" width="640" height="427"></button><p class="t-time">8:30</p><h3>Kávé a teraszon</h3><p>A gyerekek már a kerti játszótéren.</p></li>
+        <li><button type="button" class="ph" data-open="haz-kivulrol"><img src="img/haz-kivulrol-kicsi.webp" alt="A ház kívülről" loading="lazy" width="640" height="427"></button><p class="t-time">10:00</p><h3>Le a strandra</h3><p>A csopaki strand gyalog 9 perc.</p></li>
+        <li><button type="button" class="ph" data-open="kert-medence"><img src="img/kert-medence-kicsi.webp" alt="Medence a kertben" loading="lazy" width="640" height="427"></button><p class="t-time">15:00</p><h3>Medence otthon</h3><p>Saját medence, nincs tömeg, nincs törölközőfoglalás.</p></li>
+        <li><button type="button" class="ph" data-open="medence-naplemente"><img src="img/medence-naplemente-kicsi.webp" alt="A kert naplementekor" loading="lazy" width="640" height="427"></button><p class="t-time">19:30</p><h3>Grill és naplemente</h3><p>Bogrács, szalonnasütés, hosszú asztal a kertben.</p></li>
+        <li><button type="button" class="ph" data-open="jakuzzi-kozel"><img src="img/jakuzzi-kozel-kicsi.webp" alt="Jakuzzi este" loading="lazy" width="640" height="427"></button><p class="t-time">22:00</p><h3>Jakuzzi a csillagok alatt</h3><p>Aztán szauna, és jó éjt.</p></li>
+      </ol>
     </section>
 
     <section class="section" id="haz" aria-labelledby="haz-cim">
@@ -224,6 +254,8 @@
       <p class="made">Demóoldal. Készítette: <a href="../../">47N Digital</a> · Szalai Gellért, Alsóörs</p>
     </div>
   </footer>
+
+  <a class="sticky-cta" href="#naptar" data-sticky>Szabad napok és foglalás</a>
 
   <div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Nagy kép">
     <button type="button" class="lb-x" data-lb-close aria-label="Bezárás">×</button>
