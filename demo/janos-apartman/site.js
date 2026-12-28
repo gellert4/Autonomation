@@ -1,4 +1,4 @@
-/* János Apartman demó: napszakváltó, magyar/német nyelv, naptár árszámítással, foglalási kérés mintája, képnagyító. */
+/* János Apartman demó: napszakváltó, magyar/német nyelv, időpontválasztó árszámítással, foglalási kérés és visszaigazolás mintája, képnagyító. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7,25 +7,31 @@
   const T = {
     hu: {
       months: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
-      dow: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], title: (y, m) => `${y}. ${m}`, day: (m, d) => `${m} ${d}.`, free: 'szabad', busy: 'foglalt',
+      dow: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], title: (y, m) => `${y}. ${m}`, day: (m, d) => `${m} ${d}.`,
       start: 'Válassza ki az érkezés napját a naptárban.', end: d => `Érkezés: ${d} Most válassza ki a távozás napját.`,
-      min: 'Legalább három éjszakára lehet foglalni. Válasszon későbbi távozást.', clash: 'A két nap között van foglalt éjszaka. Válasszon másik távozási napot.',
+      min: 'Legalább három éjszakára lehet foglalni. Válasszon későbbi távozást.',
       range: (a, b) => `${a} – ${b}`, nights: n => `${n} éjszaka`, over: 'Az apartman összesen legfeljebb öt főt tud fogadni.', dates: 'A távozás legalább három éjszakával az érkezés után legyen.',
       fill: 'Kérjük, töltse ki a dátumokat, a nevet és az e-mail-címet.',
-      mail: v => `Tárgy: Új foglalási kérés, ${v.a} – ${v.b}\n\nNév: ${v.name}\nE-mail: ${v.email}\nVendégek: ${v.ad} felnőtt, ${v.ch} 18 év alatti\nÉjszakák: ${v.n}\nSzállásdíj: ${v.room}\nIdegenforgalmi adó: ${v.tax}\nÖsszesen: ${v.sum}${v.msg ? `\nÜzenet: ${v.msg}` : ''}`
+      total: (n, x) => `${n} éjszaka, idegenforgalmi adóval együtt ${x}`,
+      auto: v => `Tárgy: Megkaptuk a kérését\n\nKedves ${v.name}!\n\nKöszönjük, megkaptuk a kérését: ${v.a} – ${v.b}, ${v.n} éjszaka, várhatóan ${v.sum}.\n\n24 órán belül megírjuk, hogy szabad-e az apartman. Ez még nem végleges foglalás.\n\nJános Apartman, Csopak`,
+      yes: v => `Tárgy: Szabad az apartman\n\nKedves ${v.name}!\n\nÖrömmel várjuk Önöket: ${v.a} – ${v.b}, ${v.n} éjszaka, összesen ${v.sum}.\n\nKérdés esetén: +36 30 544 2270\n\nJános Apartman, Csopak`,
+      no: v => `Tárgy: Másik időpontot ajánlunk\n\nKedves ${v.name}!\n\nA kért napokon sajnos már foglalt az apartman. Helyette ezt tudjuk ajánlani: ${v.a2} – ${v.b2}, ${v.n} éjszaka, összesen ${v.sum}.\n\nHa megfelel, kérjük, válaszoljon erre az e-mailre.\n\nJános Apartman, Csopak`
     },
     de: {
       months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-      dow: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], title: (y, m) => `${m} ${y}`, day: (m, d) => `${d}. ${m}`, free: 'frei', busy: 'belegt',
+      dow: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], title: (y, m) => `${m} ${y}`, day: (m, d) => `${d}. ${m}`,
       start: 'Wählen Sie den Anreisetag im Kalender.', end: d => `Anreise: ${d}. Wählen Sie jetzt den Abreisetag.`,
-      min: 'Mindestaufenthalt: drei Nächte. Wählen Sie eine spätere Abreise.', clash: 'Dazwischen ist eine Nacht belegt. Wählen Sie einen anderen Abreisetag.',
+      min: 'Mindestaufenthalt: drei Nächte. Wählen Sie eine spätere Abreise.',
       range: (a, b) => `${a} – ${b}`, nights: n => `${n} Nächte`, over: 'Die Wohnung bietet Platz für insgesamt höchstens fünf Personen.', dates: 'Die Abreise muss mindestens drei Nächte nach der Anreise liegen.',
       fill: 'Bitte geben Sie Reisedaten, Name und E-Mail-Adresse an.',
-      mail: v => `Betreff: Neue Buchungsanfrage, ${v.a} – ${v.b}\n\nName: ${v.name}\nE-Mail: ${v.email}\nGäste: ${v.ad} Erwachsene, ${v.ch} unter 18\nNächte: ${v.n}\nUnterkunft: ${v.room}\nKurtaxe: ${v.tax}\nGesamt: ${v.sum}${v.msg ? `\nNachricht: ${v.msg}` : ''}`
+      total: (n, x) => `${n} Nächte, inklusive Kurtaxe ${x}`,
+      auto: v => `Betreff: Ihre Anfrage ist angekommen\n\nGuten Tag ${v.name},\n\nvielen Dank für Ihre Anfrage: ${v.a} – ${v.b}, ${v.n} Nächte, voraussichtlich ${v.sum}.\n\nInnerhalb von 24 Stunden schreiben wir Ihnen, ob die Wohnung frei ist. Dies ist noch keine feste Buchung.\n\nJános Apartman, Csopak`,
+      yes: v => `Betreff: Die Wohnung ist frei\n\nGuten Tag ${v.name},\n\nwir freuen uns auf Sie: ${v.a} – ${v.b}, ${v.n} Nächte, insgesamt ${v.sum}.\n\nBei Fragen: +36 30 544 2270\n\nJános Apartman, Csopak`,
+      no: v => `Betreff: Ein anderer Termin für Sie\n\nGuten Tag ${v.name},\n\nan den gewünschten Tagen ist die Wohnung leider schon belegt. Wir können Ihnen stattdessen anbieten: ${v.a2} – ${v.b2}, ${v.n} Nächte, insgesamt ${v.sum}.\n\nWenn Ihnen der Termin passt, antworten Sie bitte auf diese E-Mail.\n\nJános Apartman, Csopak`
     }
   };
   const L = () => T[lang];
-  const ft = n => String(n).replace(/\B(?=(\d{3})+$)/g, lang === 'de' ? '.' : '\u00a0') + '\u00a0Ft';
+  const ft = (n, l = lang) => String(n).replace(/\B(?=(\d{3})+$)/g, l === 'de' ? '.' : '\u00a0') + '\u00a0Ft';
 
   /* Napszak: alapból a látogató órája szerint */
   const hero = $('.hero');
@@ -37,11 +43,9 @@
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const nice = d => L().day(L().months[d.getMonth()], d.getDate());
+  const nice = (d, l = L()) => l.day(l.months[d.getMonth()], d.getDate());
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const diff = (a, b) => Math.round((b - a) / 864e5);
-  // Mintafoglaltság: nyáron sűrűbb, máskor néhány hosszú hétvége.
-  const busy = d => { const n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), m = d.getMonth(); return m >= 5 && m <= 7 ? n % 13 < 6 : m === 0 || m === 1 || m === 10 || m === 11 ? n % 29 < 3 : n % 19 < 4; };
-  const clash = (a, b) => { for (const d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (busy(d)) return true; return false; };
   let off = 0, from = null, to = null, guests = 2, note = '';
   const cal = $('[data-cal]'), hint = $('[data-hint]');
   const price = (n, g) => ({ room: n * NIGHT, tax: n * g * TAX, sum: n * NIGHT + n * g * TAX });
@@ -56,14 +60,11 @@
       for (let i = 0; i < (f.getDay() + 6) % 7; i++) g.append(document.createElement('span'));
       const len = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
       for (let i = 1; i <= len; i++) {
-        const d = new Date(f.getFullYear(), f.getMonth(), i), b = document.createElement('button'), past = d < today, bz = !past && busy(d);
-        // Foglalt nap délelőttjén még el lehet utazni, ezért távozásnak választható.
-        const asOut = bz && from && !to && d > from && !clash(from, d);
+        const d = new Date(f.getFullYear(), f.getMonth(), i), b = document.createElement('button'), past = d < today;
         b.type = 'button'; b.className = 'day'; b.textContent = i; b.dataset.d = iso(d);
-        if (past) b.classList.add('past'); else if (bz) b.classList.add('busy');
-        b.disabled = past || (bz && !asOut);
-        if (!past) b.setAttribute('aria-label', `${nice(d)}, ${bz ? L().busy : L().free}`);
-        if ((from && +d === +from) || (to && +d === +to)) { b.classList.remove('busy'); b.classList.add('sel'); }
+        if (past) b.classList.add('past');
+        b.disabled = past; b.setAttribute('aria-label', nice(d));
+        if ((from && +d === +from) || (to && +d === +to)) { b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); }
         if (from && to && d > from && d < to) b.classList.add('in');
         g.append(b);
       }
@@ -80,28 +81,54 @@
     const d = parse(b.dataset.d); note = '';
     if (!from || to || d <= from) { from = d; to = null; }
     else if (diff(from, d) < MIN) note = 'min';
-    else if (clash(from, d)) note = 'clash';
-    else { to = d; $('#f-erk').value = iso(from); $('#f-tav').value = iso(to); $('#f-fel').value = guests; }
+    else { to = d; $('#f-erk').value = iso(from); $('#f-tav').value = iso(to); $('#f-fel').value = guests; total(); }
     draw(); const again = $(`[data-d="${b.dataset.d}"]`); if (again) again.focus({ preventScroll: true });
   });
   $('[data-prev]').addEventListener('click', () => { off--; draw(); });
   $('[data-next]').addEventListener('click', () => { off++; draw(); });
-  const setG = n => { guests = Math.min(MAX, Math.max(1, n)); $('#f-fel').value = guests; draw(); };
+  const setG = n => { guests = Math.min(MAX, Math.max(1, n)); $('#f-fel').value = guests; draw(); total(); };
   $('[data-minus]').addEventListener('click', () => setG(guests - 1));
   $('[data-plus]').addEventListener('click', () => setG(guests + 1));
 
-  /* Foglalási kérés: nem küld semmit, megmutatja a szállásadó e-mailjét */
-  const form = $('[data-ask]'), err = $('[data-err]'), mail = $('[data-mail]');
+  /* Foglalási kérés: nem küld semmit, végigmutatja a kérés és a visszaigazolás útját */
+  const form = $('[data-ask]'), err = $('[data-err]'), flow = $('[data-flow]'), sumLine = $('[data-total]');
+  let req = null, answer = '';
+  const val = id => $(id).value.trim();
+  const read = () => ({ a: val('#f-erk') && parse(val('#f-erk')), b: val('#f-tav') && parse(val('#f-tav')), ad: +val('#f-fel'), ch: +val('#f-gy') });
+  const okDates = v => v.a && v.b && v.a >= today && diff(v.a, v.b) >= MIN;
+  const okGuests = v => Number.isInteger(v.ad) && Number.isInteger(v.ch) && v.ad >= 1 && v.ch >= 0 && v.ad + v.ch <= MAX;
+  const total = () => { const v = read(), ok = okDates(v) && okGuests(v); sumLine.hidden = !ok; if (ok) { const n = diff(v.a, v.b); sumLine.textContent = L().total(n, ft(price(n, v.ad).sum)); } };
+  $('#f-erk').min = iso(today); $('#f-tav').min = iso(add(today, MIN));
+  // Az űrlapon átírt dátum és létszám a naptárban is megjelenik.
+  ['#f-erk', '#f-tav', '#f-fel', '#f-gy'].forEach(id => $(id).addEventListener('change', () => {
+    const v = read(); $('#f-tav').min = iso(add(v.a && v.a >= today ? v.a : today, MIN));
+    if (okDates(v)) { from = v.a; to = v.b; note = ''; }
+    if (v.ad >= 1 && v.ad <= MAX) guests = v.ad;
+    draw(); total();
+  }));
+
+  const showFlow = () => {
+    if (!req) return;
+    const { a, b, ad, ch, name, email, msg } = req, n = diff(a, b), p = price(n, ad), hu = T.hu;
+    const v = { name, n, a: nice(a), b: nice(b), a2: nice(add(a, 7)), b2: nice(add(b, 7)), sum: ft(p.sum) };
+    const dates = `${nice(a, hu)} – ${nice(b, hu)}`, who = `${ad} felnőtt${ch ? `, ${ch} gyerek` : ''}`, sumHu = ft(p.sum, 'hu');
+    $('[data-auto]').textContent = L().auto(v);
+    $('[data-owner]').textContent = `Tárgy: Új kérés, ${dates}\n\nNév: ${name}\nE-mail: ${email}\nNyelv: ${lang === 'de' ? 'német' : 'magyar'}\nVendégek: ${who}\nÉjszakák: ${n}\nSzállásdíj: ${ft(p.room, 'hu')}\nIdegenforgalmi adó: ${ft(p.tax, 'hu')}\nÖsszesen: ${sumHu}${msg ? `\nÜzenet: ${msg}` : ''}`;
+    $('[data-yes]').setAttribute('aria-pressed', String(answer === 'yes')); $('[data-no]').setAttribute('aria-pressed', String(answer === 'no'));
+    $('[data-wait]').hidden = !!answer; $('[data-reply]').hidden = !answer; $('[data-reply]').textContent = answer ? L()[answer](v) : '';
+    const row = $('[data-row]'); row.textContent = '';
+    [name, nice(a, hu), nice(b, hu), who, sumHu, answer === 'yes' ? 'Visszaigazolva' : answer === 'no' ? 'Másik időpont ajánlva' : 'Válaszra vár'].forEach(x => { const c = document.createElement('td'); c.textContent = x; row.append(c); });
+  };
   form.addEventListener('submit', e => {
-    e.preventDefault(); mail.hidden = true;
-    const val = id => $(id).value.trim();
-    const a = val('#f-erk') && parse(val('#f-erk')), b = val('#f-tav') && parse(val('#f-tav')), ad = +val('#f-fel'), ch = +val('#f-gy');
-    const bad = !a || !b || !val('#f-nev') || !$('#f-em').checkValidity() ? 'fill' : a < today || diff(a, b) < MIN ? 'dates' : clash(a, b) ? 'clash' : !(ad >= 1) || ch < 0 || ad + ch > MAX ? 'over' : '';
+    e.preventDefault(); flow.hidden = true; req = null;
+    const v = read(), bad = !v.a || !v.b || !val('#f-nev') || !val('#f-em') || !$('#f-em').checkValidity() ? 'fill' : !okDates(v) ? 'dates' : !okGuests(v) ? 'over' : '';
     err.hidden = !bad; if (bad) { err.textContent = L()[bad]; return; }
-    const n = diff(a, b), p = price(n, ad);
-    $('[data-mailtext]').textContent = L().mail({ a: nice(a), b: nice(b), n, ad, ch, name: val('#f-nev'), email: val('#f-em'), msg: val('#f-uz'), room: ft(p.room), tax: ft(p.tax), sum: ft(p.sum) });
-    mail.hidden = false; mail.focus();
+    req = { ...v, name: val('#f-nev'), email: val('#f-em'), msg: val('#f-uz') }; answer = '';
+    showFlow(); flow.hidden = false; flow.focus({ preventScroll: true }); flow.scrollIntoView();
   });
+  const decide = x => { answer = x; showFlow(); };
+  $('[data-yes]').addEventListener('click', () => decide('yes'));
+  $('[data-no]').addEventListener('click', () => decide('no'));
 
   /* Nyelv */
   const tr = $$('[data-de]'), alts = $$('[data-de-alt]');
@@ -110,7 +137,7 @@
     lang = b.dataset.lang; document.documentElement.lang = lang;
     tr.forEach(el => { el.innerHTML = lang === 'de' ? el.dataset.de : el._hu; }); alts.forEach(el => { el.alt = lang === 'de' ? el.dataset.deAlt : el._hu; });
     $$('[data-lang]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    mail.hidden = true; err.hidden = true; draw();
+    err.hidden = true; draw(); total(); showFlow();
   }));
   draw();
 
